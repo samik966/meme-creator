@@ -1,0 +1,33 @@
+.form {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.5rem;
+  .form-left {
+    flex: 1;
+  }
+  .form-right {
+    display: flex;
+    flex-direction: column;
+    input {
+      display: flex;
+      flex: 1;
+    }
+    button {
+      display: flex;
+      appearance: none;
+      cursor: pointer;
+      border: 0;
+      padding: 0.5rem 2rem;
+      color: rgb(var(--white));
+      box-shadow: 0 0 0.5rem rgba(var(--gray), 0.2);
+      border-radius: 0.25rem;
+      font-size: 1rem;
+      background-color: rgb(var(--primary));
+      &:hover {
+        background-color: rgba(var(--primary), 0.9);
+      }
+    }
+  }
+}

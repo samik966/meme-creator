@@ -1,0 +1,52 @@
+.tool-container {
+  background-color: rgba(var(--lightGray), 0.5);
+  display: flex;
+  flex-direction: column;
+  h4 {
+    text-align: center;
+    padding: 0.5rem;
+  }
+  .tools {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    padding: 0.25rem 0;
+    justify-content: space-evenly;
+    background-color: rgba(var(--primary), 0.8);
+    &.child {
+      background-color: rgba(var(--primary), 0.9);
+    }
+    .tool-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      flex-wrap: wrap;
+      &.active {
+        background-color: rgba(var(--primary), 1);
+      }
+      .tool-button {
+        appearance: none;
+        border: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        padding: 0.5rem;
+        border-radius: 0.15rem;
+        cursor: pointer;
+        background-color: transparent;
+        color: rgb(var(--white), 1);
+        gap: 0.5rem;
+
+        &:active {
+          background-color: rgba(var(--black), 0.2);
+          box-shadow: 0 0.1rem 0.2rem rgba(var(--black), 0.1);
+        }
+        svg {
+          font-size: 24px;
+          color: rgb(var(--white), 1);
+        }
+      }
+    }
+  }
+}

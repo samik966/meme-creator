@@ -1,0 +1,79 @@
+import { lazy } from "react/cjs/react.production.min";
+import { MdCropFree, MdCropPortrait, MdCrop32, MdCrop169, MdOutlineCrop, MdRotateLeft, MdTextFields, MdZoomOutMap } from 'react-icons/md';
+import './Tools.scss'
+import { AiOutlineRotateLeft, AiOutlineRotateRight } from 'react-icons/ai';
+import { CgEditFlipH, CgEditFlipV } from 'react-icons/cg';
+export const tools = {
+  crop: {
+    id: 'crop',
+    icon: MdOutlineCrop,
+    title: 'Crop',
+    component: lazy(() => import('./CropTool')),
+    children: [
+      {
+        id: 'freeCrop',
+        icon: MdCropFree,
+        title: 'Free Crop'
+      },
+      {
+        id: 'rotationRight',
+        icon: MdCropPortrait,
+        title: '3 : 4'
+      },
+      {
+        id: 'rotationVertical',
+        icon: MdCrop32,
+        title: '3 : 2'
+      },
+      {
+        id: 'rotationHorizontal',
+        icon: MdCrop169,
+        title: '16 : 9'
+      }
+    ]
+  },
+  rotation: {
+    id: 'rotation',
+    icon: MdRotateLeft,
+    title: 'Rotation',
+    component: lazy(() => import('./RotateTool')),
+    children: [
+      {
+        id: 'rotationLeft',
+        icon: AiOutlineRotateLeft,
+        title: 'Left',
+        value: -90
+      },
+      {
+        id: 'rotationRight',
+        icon: AiOutlineRotateRight,
+        title: 'Right',
+        value: 90
+      },
+      {
+        id: 'rotationVertical',
+        icon: CgEditFlipV,
+        title: 'Vertical',
+        value: 180
+      },
+      {
+        id: 'rotationHorizontal',
+        icon: CgEditFlipH,
+        title: 'Horizontal',
+        value: -180
+      }
+    ]
+  },
+  zoom: {
+    id: 'zoom',
+    icon: MdZoomOutMap,
+    title: 'Zoom In/Out',
+    component: lazy(() => import('./ZoomTool'))
+  },
+  text: {
+    id: 'text',
+    icon: MdTextFields,
+    title: 'Text',
+    component: lazy(() => import('./TextTool'))
+  }
+}
