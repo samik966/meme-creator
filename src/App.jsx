@@ -1,24 +1,26 @@
-import { Suspense } from 'react'
-import { Header } from './components'
-import { useAppContext } from './context/AppContext'
-import useTabs from './hooks/useTabs'
-import EditPage from './pages/EditPage'
-import { navTabs } from './utils/navTabs'
+import { Route, Routes } from 'react-router-dom'
+import { Gallery, MemeGenerator, Templates, Editor } from '@/pages'
+import { Header } from '@/components'
+import './sass/style.scss'
 function App() {
-  const { renderTabs, renderTabContent } = useTabs(navTabs)
-  const { edit } = useAppContext()
-  return (
-    <>
-      <div className="appContainer">
-        <Header />
-        <Suspense fallback={<div>Loading...</div>}>
-          {!edit && renderTabContent()}
-          {edit && <EditPage />}
-        </Suspense>
-        {renderTabs()}
-      </div>
-    </>
-  )
+	return (
+		<>
+			<Header>
+				<Header.Title>Meme Generator</Header.Title>
+				<Header.Nav>
+					<Header.Nav.Item to='/'>View Gallery</Header.Nav.Item>
+					<Header.Nav.Item to='/choose-template'>Create Meme</Header.Nav.Item>
+				</Header.Nav>
+			</Header>
+			<Routes>
+				<Route path='/' element={<Gallery />} />
+				<Route path='/choose-template' element={<Templates />} />
+				<Route path='/meme-generator' element={<MemeGenerator />} />
+				<Route path='/editor/:id' element={<Editor />} />
+			</Routes>
+		</>
+	)
 }
 
 export default App
+

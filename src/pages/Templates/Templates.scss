@@ -6,30 +6,28 @@
   .template-items {
     display: flex;
     gap: 0.5rem;
-    
+    flex-wrap: wrap;
     .img-container {
       cursor: pointer;
       display: flex;
       justify-content: center;
       align-items: center;
-      width: 150px;
-      height: 150px;
+
       svg {
         font-size: 125px;
-        color: rgb(var(--primary));
+        color: var(--secondary-dark);
       }
       &.active {
-        background-color: rgba(var(--secondary), 0.5);
         position: relative;
         .active-icon {
           position: absolute;
           width: 25px;
           height: 25px;
           border-radius: 50%;
-          left: -5px;
-          top: -5px;
-          background: rgb(var(--secondary));
-          color: rgb(var(--light));
+          left: 5px;
+          top: 10px;
+          background: var(--primary);
+          color: var(--white);
         }
       }
     }

@@ -11,7 +11,7 @@ export const navTabs = {
       id: 'template',
       icon: BiPlusCircle,
       title: 'Choose Template',
-      component: 'Templates'
+      component: 'TemplatesPage'
     },
     {
       id: 'memeGenerator',

@@ -7,7 +7,7 @@ export const tools = {
   crop: {
     id: 'crop',
     icon: MdOutlineCrop,
-    title: 'Crop',
+    title: 'Crop Image',
     component: lazy(() => import('./CropTool')),
     children: [
       {
@@ -35,7 +35,7 @@ export const tools = {
   rotation: {
     id: 'rotation',
     icon: MdRotateLeft,
-    title: 'Rotation',
+    title: 'Rotate Image',
     component: lazy(() => import('./RotateTool')),
     children: [
       {
@@ -73,7 +73,7 @@ export const tools = {
   text: {
     id: 'text',
     icon: MdTextFields,
-    title: 'Text',
+    title: 'Add Text',
     component: lazy(() => import('./TextTool'))
   }
 }

@@ -1,17 +1,20 @@
-import React from 'react'
-import Upload from '../Upload/Upload'
+import LayoutTool from './LayoutTool'
 
-const TwoCol = () => {
-  return (
-    <div className='layoutContainer'>
-      <div className="col-1">
-        <Upload />
-      </div>
-      <div className="col-2">
-        <Upload />
-      </div>
-    </div>
-  )
+const TwoCol = ({ images, templateRef, handleDelete, handleEdit }) => {
+	return (
+		<div className='layoutContainer twoCol' ref={templateRef}>
+			{[...Array(2).keys()].map((idx) => (
+				<div className={`col-${idx}`} key={`image-${idx}`}>
+					{images[idx] && (
+						<>
+							<LayoutTool {...{ imagePos: idx, handleDelete, handleEdit }} />
+							<img src={images[idx]} alt={`image-${idx}`} />
+						</>
+					)}
+				</div>
+			))}
+		</div>
+	)
 }
 
 export default TwoCol

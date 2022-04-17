@@ -1,12 +1,13 @@
+import Nav from './Nav'
+import NavItem from './NavItem'
+import HeaderTitle from './HeaderTitle'
 import './Header.scss'
-const Header = () => {
-  return (
-    <div className='header'>
-      <h1 className="header-title">
-        Meme Generator Online
-      </h1>
-    </div>
-  )
+
+const Header = ({ children }) => {
+	return <div className='header'>{children}</div>
 }
+Header.Title = HeaderTitle
+Header.Nav = Nav
+Header.Nav.Item = NavItem
 
 export default Header

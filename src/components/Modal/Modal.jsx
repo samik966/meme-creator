@@ -1,62 +1,58 @@
-import React from "react";
-import "wicg-inert";
-import Portal from "../Portal/Portal";
-import "./Modal.scss";
+import { useState, useEffect, useRef } from 'react'
+import 'wicg-inert'
+import Portal from '../Portal/Portal'
+import './Modal.scss'
 
 export default function Modal(props) {
-  const [active, setActive] = React.useState(false);
-  const { open, onClose, locked } = props;
-  const backdrop = React.useRef(null);
+	const [active, setActive] = useState(false)
+	const { open, onClose, locked } = props
+	const backdrop = useRef(null)
 
-  React.useEffect(() => {
-    const { current } = backdrop;
+	useEffect(() => {
+		const { current } = backdrop
+		const transitionEnd = () => setActive(open)
+		const keyHandler = (e) => !locked && [27].indexOf(e.which) >= 0 && onClose()
+		const clickHandler = (e) => !locked && e.target === current && onClose()
 
-    const transitionEnd = () => setActive(open);
+		if (current) {
+			current.addEventListener('transitionend', transitionEnd)
+			current.addEventListener('click', clickHandler)
+			window.addEventListener('keyup', keyHandler)
+		}
 
-    const keyHandler = (e) =>
-      !locked && [27].indexOf(e.which) >= 0 && onClose();
+		if (open) {
+			window.setTimeout(() => {
+				document.activeElement.blur()
+				setActive(open)
+				document.querySelector('#root').setAttribute('inert', 'true')
+			}, 10)
+		}
 
-    const clickHandler = (e) => !locked && e.target === current && onClose();
+		return () => {
+			if (current) {
+				current.removeEventListener('transitionend', transitionEnd)
+				current.removeEventListener('click', clickHandler)
+			}
 
-    if (current) {
-      current.addEventListener("transitionend", transitionEnd);
-      current.addEventListener("click", clickHandler);
-      window.addEventListener("keyup", keyHandler);
-    }
+			document.querySelector('#root').removeAttribute('inert')
+			window.removeEventListener('keyup', keyHandler)
+		}
+	}, [open, locked, onClose])
 
-    if (open) {
-      window.setTimeout(() => {
-        document.activeElement.blur();
-        setActive(open);
-        document.querySelector("#root").setAttribute("inert", "true");
-      }, 10);
-    }
-
-    return () => {
-      if (current) {
-        current.removeEventListener("transitionend", transitionEnd);
-        current.removeEventListener("click", clickHandler);
-      }
-
-      document.querySelector("#root").removeAttribute("inert");
-      window.removeEventListener("keyup", keyHandler);
-    };
-  }, [open, locked, onClose]);
-
-  return (
-    <>
-      {(open || active) && (
-        <Portal className="modal-portal">
-          <div
-            className={`modal-backdrop ${active && open && "active"}`}
-            ref={backdrop}
-          >
-            <div className="modal-content" id={props.id ?? "modal"}>
-              {props.children}
-            </div>
-          </div>
-        </Portal>
-      )}
-    </>
-  );
+	return (
+		<>
+			{(open || active) && (
+				<Portal className='modal-portal'>
+					<div
+						className={`modal-backdrop ${active && open && 'active'}`}
+						ref={backdrop}
+					>
+						<div className='modal-content' id={props.id ?? 'modal'}>
+							{props.children}
+						</div>
+					</div>
+				</Portal>
+			)}
+		</>
+	)
 }

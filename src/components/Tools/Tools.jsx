@@ -1,6 +1,5 @@
-import { useState } from 'react'
 import { tools } from '.'
-import { useAppContext } from '../../context/AppContext'
+import { useAppContext } from '@/context'
 
 const Tools = ({ handleChange }) => {
   const { tool, setTool } = useAppContext()

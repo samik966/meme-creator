@@ -1,0 +1,24 @@
+@use "sass:map";
+
+
+$brand-colors: (
+  "primary": #E71D36,
+  "secondary": #932F6D,
+  "success": rgb(160, 204, 109),
+  "danger": rgb(210, 67, 56),
+  "warning": rgb(255, 193, 7),
+  "info": rgb(126, 186, 235),
+);
+
+$neutral-colors: (
+  "white": rgb(255, 255, 255),
+  "black": rgb(23, 26, 25),
+  "gray": rgb(179, 178, 183),
+  "surface": rgb(254, 252, 255)
+);
+
+$combinedColors: map.merge($brand-colors, $neutral-colors);
+
+$types: 'text', 'bg', 'btn';
+
+$color-variants: 'light', 'dark';

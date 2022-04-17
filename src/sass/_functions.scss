@@ -1,0 +1,37 @@
+@use "./_variables" as *;
+@use "sass:map";
+
+
+@mixin colorVariants {
+  @each $name, $value in $combinedColors {
+    @each $type in $types {
+      .#{$type}-#{$name} {
+        @if $type == text {
+          color: $value;
+        } @else {
+          background-color: $value;
+        }
+      }
+    }
+  }
+}
+
+@mixin rootVars {
+  @each $name, $value in $brand-colors {
+    --#{$name}: #{$value};
+    @each $variant in $color-variants {
+      @if $variant == light {
+        --#{$name}-#{$variant}: #{lighten($value, 20%)};
+      } @else {
+        --#{$name}-#{$variant}: #{darken($value, 10%)};
+      }
+    }
+  }
+  @each $name, $value in $neutral-colors {
+    --#{$name}: #{$value};
+  }
+}
+
+@function color($color-name) {
+  @return map.get($combinedColors, $color-name)
+}

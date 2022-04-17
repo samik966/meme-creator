@@ -1,14 +1,20 @@
-import React from 'react'
-import Upload from '../Upload/Upload'
+import LayoutTool from './LayoutTool'
 
-const OneCol = () => {
-  return (
-    <div className='layoutContainer'>
-      <div className="col-1 full-width">
-        <Upload />
-      </div>
-    </div>
-  )
+const OneCol = ({ images, templateRef, handleDelete, handleEdit }) => {
+	return (
+		<div className='layoutContainer oneCol' ref={templateRef}>
+			{[...Array(1).keys()].map((idx) => (
+				<div className={`col-${idx}`} key={`image-${idx}`}>
+					{images[idx] && (
+						<>
+							<LayoutTool {...{ imagePos: idx, handleDelete, handleEdit }} />
+							<img src={images[idx]} alt={`image-${idx}`} />
+						</>
+					)}
+				</div>
+			))}
+		</div>
+	)
 }
 
 export default OneCol

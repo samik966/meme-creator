@@ -1,7 +1,7 @@
 import { lazy } from "react";
 import { RiCheckboxBlankLine, RiLayoutGridLine, RiLayoutColumnLine } from 'react-icons/ri'
 import './Layout.scss'
-export const layouts = {
+export const templates = {
   one: {
     'icon': RiCheckboxBlankLine,
     component: lazy(() => import('./OneCol.jsx'))

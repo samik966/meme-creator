@@ -1,4 +1,4 @@
-import { useAppContext } from '../../context/AppContext'
+import { useAppContext } from '@/context'
 
 const rotateMapper = {
   rotateLeft: '-90deg',

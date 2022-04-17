@@ -1,23 +1,21 @@
 import React from 'react'
-import Upload from '../Upload/Upload'
+import LayoutTool from './LayoutTool'
 
-const FourCol = () => {
-  return (
-    <div className='layoutContainer'>
-    <div className="col-1">
-      <Upload />
-    </div>
-    <div className="col-2">
-      <Upload />
-    </div>
-    <div className="col-3">
-      <Upload />
-    </div>
-    <div className="col-4">
-      <Upload />
-    </div>
-  </div>
-  )
+const FourCol = ({ images, templateRef, handleDelete, handleEdit }) => {
+	return (
+		<div className='layoutContainer fourCol' ref={templateRef}>
+			{[...Array(4).keys()].map((idx) => (
+				<div className={`col-${idx}`} key={`image-${idx}`}>
+					{images[idx] && (
+						<>
+							<LayoutTool {...{imagePos: idx, handleDelete, handleEdit }} />
+							<img src={images[idx]} alt={`image-${idx}`} />
+						</>
+					)}
+				</div>
+			))}
+		</div>
+	)
 }
 
 export default FourCol
