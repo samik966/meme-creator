@@ -1,5 +1,4 @@
 import { FiEdit2, FiTrash2 } from 'react-icons/fi'
-import { useNavigate } from 'react-router-dom'
 const LayoutTool = ({imagePos, handleDelete, handleEdit }) => {
 	return (
 		<div className='layout-tool'>

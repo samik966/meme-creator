@@ -8,8 +8,8 @@ const allowedFileLength = {
 	four: 4
 }
 
-const Upload = ({ files, setFiles }) => {
-	const { template } = useAppContext()
+const Upload = () => {
+	const { template, files, setFiles } = useAppContext()
 	const handleChange = (e) => {
 		if (e.target.files && e.target.files.length > 0) {
 			const images = [...e.target.files].map((file) => {

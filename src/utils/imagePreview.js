@@ -6,11 +6,10 @@ function toBlob(canvas) {
   })
 }
 
-export async function imagePreview( image, crop, file) {
+export async function imagePreview( image, crop) {
   const canvas = document.createElement('canvas')
   canvasPreview(image, canvas, crop)
   const blob = await toBlob(canvas)
-  const { type, name } = file
-  const newFile = new File([blob], name, { type })
+  const newFile = new File([blob], 'name', { type: 'image/png' })
   return newFile
 }

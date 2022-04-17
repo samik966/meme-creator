@@ -1,6 +1,5 @@
 import 'react-image-crop/dist/ReactCrop.css'
 import ReactCrop, { centerCrop, makeAspectCrop } from 'react-image-crop'
-import { useAppContext } from '../../context/AppContext'
 
 function centerAspectCrop(mediaWidth, mediaHeight) {
   return centerCrop(
@@ -14,8 +13,7 @@ function centerAspectCrop(mediaWidth, mediaHeight) {
     )
   )
 }
-const CropTool = ({ imgRef, setCompleteCrop, crop, setCrop }) => {
-  const { preview,  } = useAppContext()
+const CropTool = ({ imgRef, setCompleteCrop, crop, setCrop, preview }) => {
 
   const onImageLoaded = (e) => {
     const { width, height } = e.currentTarget

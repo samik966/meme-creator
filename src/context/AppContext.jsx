@@ -4,12 +4,7 @@ import html2canvas from 'html2canvas'
 const AppContext = createContext()
 export const AppContextProvider = ({ children }) => {
 	const [template, setTemplate] = useState('four')
-	const [file, setFile] = useState(null)
 	const [files, setFiles] = useState([])
-	const [cropFile, setCropFile] = useState(null)
-	const [preview, setPreview] = useState(null)
-	const [tool, setTool] = useState('crop')
-	const [edit, setEdit] = useState(false)
 
 	const handleDownload = async (el, imageFileName = 'meme') => {
 		const canvas = await html2canvas(el)
@@ -33,16 +28,6 @@ export const AppContextProvider = ({ children }) => {
 				setTemplate,
 				files,
 				setFiles,
-				preview,
-				setPreview,
-				file,
-				setFile,
-				tool,
-				setTool,
-				cropFile,
-				setCropFile,
-				edit,
-				setEdit,
 				handleDownload
 			}}
 		>

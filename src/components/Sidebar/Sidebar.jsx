@@ -1,11 +1,11 @@
 import SidebarLg from './SidebarLg'
 import SidebarSm from './SidebarSm'
 import './Sidebar.scss'
-const Sidebar = ({ files, setFiles }) => {
+const Sidebar = () => {
 	return (
 		<>
-			<SidebarSm {...{ files, setFiles }} />
-			<SidebarLg {...{ files, setFiles }} />
+			<SidebarSm />
+			<SidebarLg />
 		</>
 	)
 }

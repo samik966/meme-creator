@@ -1,7 +1,4 @@
-import { useAppContext } from '@/context'
-
-const TextTool = () => {
-	const { preview } = useAppContext()
+const TextTool = ({ preview }) => {
 	return <img src={preview} alt='rotate-image' />
 }
 

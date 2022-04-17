@@ -3,8 +3,8 @@ import { templates, Button } from '@/components'
 import { useAppContext } from '@/context'
 import './Form.scss'
 
-const Form = ({ files, handleDelete, handleEdit }) => {
-	const { template, handleDownload } = useAppContext()
+const Form = ({ handleDelete, handleEdit }) => {
+	const { files, template, handleDownload } = useAppContext()
 	const templateRef = useRef(null)
 	const handleSubmit = (e) => {
 		e.preventDefault()

@@ -1,4 +1,3 @@
-import { useAppContext } from '@/context'
 
 const rotateMapper = {
   rotateLeft: '-90deg',
@@ -6,8 +5,7 @@ const rotateMapper = {
   rotateVertical: '180deg',
   rotateHorizontal: '0deg'
 }
-const RotateTool = ({ imgRef, rotation, setRotation }) => {
-  const { tool, preview } = useAppContext()
+const RotateTool = ({ imgRef, rotation, tool, preview }) => {
   const value = rotateMapper[tool] ?? 0
   const updatedValue = rotation + value
   return (

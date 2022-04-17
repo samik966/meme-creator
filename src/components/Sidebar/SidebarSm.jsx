@@ -1,9 +1,9 @@
 import { Upload } from '@/components'
 
-const SidebarSm = ({ files, setFiles }) => {
+const SidebarSm = () => {
 	return (
 		<div className='sidebar-sm'>
-			<Upload {...{ files, setFiles }} />
+			<Upload />
 		</div>
 	)
 }
