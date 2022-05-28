@@ -1,32 +1,41 @@
-import 'react-image-crop/dist/ReactCrop.css'
-import ReactCrop, { centerCrop, makeAspectCrop } from 'react-image-crop'
+import { useRef, useState, useEffect } from 'react'
+import 'cropperjs/dist/cropper.min.css'
+import Cropper from 'react-cropper'
+import { useEditorContext } from '@/context'
 
-function centerAspectCrop(mediaWidth, mediaHeight) {
-  return centerCrop(
-    makeAspectCrop(
-      {
-        unit: '%',
-        width: 90,
-      },
-      mediaWidth,
-      mediaHeight,
-    )
-  )
+const style = {
+	container: {
+		display: 'flex',
+		alignItems: 'center',
+		justifyContent: 'center'
+	}
 }
-const CropTool = ({ imgRef, setCompleteCrop, crop, setCrop, preview }) => {
+const CropTool = () => {
+	const { cropRef, cropRatio: aspectRatio, setTool, setChildTool, preview, setPreview } = useEditorContext()
+	useEffect(() => {
+		if (cropRef.current) {
+			cropRef.current.cropper.setAspectRatio(aspectRatio)
+		}
+	}, [aspectRatio])
 
-  const onImageLoaded = (e) => {
-    const { width, height } = e.currentTarget
-    setCrop(centerAspectCrop(width, height))
-  }
-
-  return (
-    <>
-      <ReactCrop crop={crop} onChange={(_, c) => setCrop(c)} onComplete={(c) => setCompleteCrop(c)}>
-        <img ref={imgRef} src={preview} alt='crop-image' onLoad={onImageLoaded} />
-      </ReactCrop>
-    </>
-  )
+	return (
+		<div style={style.container}>
+			<Cropper
+				ref={cropRef}
+				style={{ height: '100%', width: '100%' }}
+				zoomTo={0.5}
+				dragMode='move'
+				initialAspectRatio={1}
+				src={preview}
+				viewMode={1}
+				minCropBoxHeight={10}
+				minCropBoxWidth={10}
+				background={true}
+				responsive={true}
+				checkOrientation={false}
+			/>
+		</div>
+	)
 }
 
 export default CropTool

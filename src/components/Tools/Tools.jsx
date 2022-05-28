@@ -1,6 +1,8 @@
+import { useEditorContext } from '@/context'
 import { tools } from '.'
 
-const Tools = ({ handleChange, tool, setTool }) => {
+const Tools = ({ handleChange }) => {
+	const { tool, setTool } = useEditorContext()
 	const childTools = tools[tool]?.children
 
 	const renderChildTools = () => {

@@ -1,25 +1,18 @@
 .sidebar-lg {
-  display: block;
+  display: flex;
+  flex-direction: column;
   background-color: var(--white);
-  width: 200px;
+  width: 300px;
   margin-top: 0.1rem;
   box-shadow: 0 5px 5px 0px var(--secondary-light);
 
   &__topbar {
-    padding: 0.5rem 0.25rem;
+    padding: 0.5rem 0.5rem;
     border-bottom: 0.5px solid rgba(rgb(240, 240, 240), 0.8);
     display: flex;
     align-items: center;
+    justify-content: space-between;
     margin-bottom: 1rem;
-
-    &__back {
-      border: none;
-      background-color: transparent;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      font-size: 16px;
-    }
   }
 }
 

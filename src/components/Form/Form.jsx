@@ -3,12 +3,17 @@ import { templates, Button } from '@/components'
 import { useAppContext } from '@/context'
 import './Form.scss'
 
-const Form = ({ handleDelete, handleEdit }) => {
-	const { files, template, handleDownload } = useAppContext()
-	const templateRef = useRef(null)
+const Form = () => {
+	const {
+		files,
+		template,
+		templateRef,
+		handleDelete,
+		handleEdit,
+		handleDownload
+	} = useAppContext()
 	const handleSubmit = (e) => {
 		e.preventDefault()
-		console.log(e)
 		const formData = new FormData()
 		formData.append('file', files)
 	}
@@ -25,12 +30,6 @@ const Form = ({ handleDelete, handleEdit }) => {
 				<Template
 					{...{ images: files, templateRef, handleDelete, handleEdit }}
 				/>
-				<Button
-					className='btn-primary'
-					onClick={() => handleDownload(templateRef.current)}
-				>
-					Download
-				</Button>
 			</form>
 		</Suspense>
 	)

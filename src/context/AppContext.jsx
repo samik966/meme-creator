@@ -1,34 +1,63 @@
-import { createContext, useState, useContext } from 'react'
-import html2canvas from 'html2canvas'
+import { createContext, useRef, useState, useContext } from 'react'
+import { downloadLink, htmlToImage } from '@/utils'
+import { useNavigate } from 'react-router-dom'
 
 const AppContext = createContext()
 export const AppContextProvider = ({ children }) => {
-	const [template, setTemplate] = useState('four')
-	const [files, setFiles] = useState([])
+	const [template, setTemplate] = useState(
+		window.localStorage.getItem('template') || 'four'
+	)
+	const [files, setFiles] = useState(
+		window.localStorage.getItem('images')
+			? JSON.parse(window.localStorage.getItem('images'))
+			: []
+	)
+	const templateRef = useRef(null)
+	const navigate = useNavigate()
+
+	const handleEdit = (imageId) => {
+		navigate('/editor/' + imageId)
+	}
+	const handleDelete = (imageId) => {
+		const newFiles = [...files]
+		const index = newFiles.findIndex((file) => file.id === imageId)
+		if (index > -1) {
+			newFiles.splice(index, 1)
+		}
+		setFiles(newFiles)
+	}
 
 	const handleDownload = async (el, imageFileName = 'meme') => {
-		const canvas = await html2canvas(el)
-		const image = canvas.toDataURL('image/png', 1.0)
-		downloadImage(image, imageFileName)
+		const image = await htmlToImage(el)
+		downloadLink(image, imageFileName)
 	}
-	const downloadImage = (blob, fileName) => {
-		const fakeLink = window.document.createElement('a')
-		fakeLink.style = 'display:none;'
-		fakeLink.download = fileName
-		fakeLink.href = blob
-		document.body.appendChild(fakeLink)
-		fakeLink.click()
-		document.body.removeChild(fakeLink)
-		fakeLink.remove()
+
+	const handleSaveChanges = (imageId, file) => {
+		const newFiles = [...files]
+		const index = newFiles.findIndex((file) => file.id === imageId)
+		if (index > -1) {
+			newFiles[index] = {
+				...newFiles[index],
+				file
+			}
+		}
+		setFiles(newFiles)
+		window.localStorage.setItem('images', JSON.stringify(newFiles))
+		navigate('/meme-generator')
 	}
+
 	return (
 		<AppContext.Provider
 			value={{
+				templateRef,
 				template,
 				setTemplate,
 				files,
 				setFiles,
-				handleDownload
+				handleEdit,
+				handleDelete,
+				handleDownload,
+				handleSaveChanges
 			}}
 		>
 			{children}

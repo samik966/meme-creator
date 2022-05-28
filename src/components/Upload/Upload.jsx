@@ -1,26 +1,37 @@
 import { useAppContext } from '@/context'
+import { TEMPLATE_CONFIG, imageToDataUrl } from '@/utils'
+import { v4 as uuidv4 } from 'uuid'
 import './Upload.scss'
 
-const allowedFileLength = {
-	one: 1,
-	two: 2,
-	three: 3,
-	four: 4
-}
 
 const Upload = () => {
 	const { template, files, setFiles } = useAppContext()
 	const handleChange = (e) => {
-		if (e.target.files && e.target.files.length > 0) {
-			const images = [...e.target.files].map((file) => {
-				const image = URL.createObjectURL(file)
-				return image
+		const allowedLength = TEMPLATE_CONFIG[template].size
+		if (e.target.files && files.length < allowedLength) {
+			const filesArr = [...e.target.files]
+			Promise.all(
+				filesArr.map(
+					(file) =>
+						new Promise((resolve, _reject) => {
+							imageToDataUrl(file, (dataUrl) => {
+								resolve({
+									id: uuidv4(),
+									file: dataUrl,
+									mime: file.type
+								})
+							})
+						})
+				)
+			).then((dataUrls) => {
+				window.localStorage.setItem('images', JSON.stringify([...files, ...dataUrls]))
+				setFiles([...files, ...dataUrls])
 			})
-			if (files.length + images.length <= allowedFileLength[template]) {
-				setFiles([...files, ...images])
-			}
-			e.target.value = ''
+		} else {
+			alert(`You can upload a maximum of ${allowedLength} files`)
 		}
+		e.target.value = ''
+
 	}
 	return (
 		<div className='upload'>
