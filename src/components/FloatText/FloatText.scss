@@ -1,0 +1,16 @@
+.float-text {
+  position: absolute;
+  cursor: move;
+  padding: 0.2rem;
+  &:focus-within {
+  border: 1px dashed #ccc;
+
+  }
+  &__input {
+    background-color: transparent;
+    color: #fff;
+    bordeR: none;
+    font-size: 16px;
+  }
+
+}

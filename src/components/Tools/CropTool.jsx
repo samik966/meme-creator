@@ -1,4 +1,4 @@
-import { useRef, useState, useEffect } from 'react'
+import { useEffect } from 'react'
 import 'cropperjs/dist/cropper.min.css'
 import Cropper from 'react-cropper'
 import { useEditorContext } from '@/context'
@@ -7,11 +7,13 @@ const style = {
 	container: {
 		display: 'flex',
 		alignItems: 'center',
-		justifyContent: 'center'
+		justifyContent: 'center',
+		height: '100%',
+		width: '100%'
 	}
 }
 const CropTool = () => {
-	const { cropRef, cropRatio: aspectRatio, setTool, setChildTool, preview, setPreview } = useEditorContext()
+	const { cropRef, cropRatio: aspectRatio, preview } = useEditorContext()
 	useEffect(() => {
 		if (cropRef.current) {
 			cropRef.current.cropper.setAspectRatio(aspectRatio)

@@ -14,10 +14,10 @@ export const navTabs = {
       component: 'TemplatesPage'
     },
     {
-      id: 'memeGenerator',
+      id: 'MemeCreator',
       icon: BiUpload,
       title: 'Create Meme',
-      component: 'MemeGenerator'
+      component: 'MemeCreator'
     }
   ]
 }

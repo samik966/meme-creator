@@ -34,7 +34,7 @@ const Templates = () => {
 					<Button
 						className='btn-primary anim-float text-white'
 						style={{ letterSpacing: '0.2rem' }}
-						onClick={() => navigate('/meme-generator')}
+						onClick={() => navigate('/meme-creator')}
 						icon={<RiArrowRightSLine style={{ fontSize: '18px' }} />}
 						iconPos='right'
 					>

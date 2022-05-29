@@ -43,7 +43,7 @@ export const AppContextProvider = ({ children }) => {
 		}
 		setFiles(newFiles)
 		window.localStorage.setItem('images', JSON.stringify(newFiles))
-		navigate('/meme-generator')
+		navigate('/meme-creator')
 	}
 
 	return (
