@@ -1,16 +1,11 @@
-import { useAppContext } from '@/context'
 import Button from '../Button/Button'
 import Upload from '../Upload/Upload'
 
-const UploadSidebarLg = () => {
-	const { templateRef, handleDownload } = useAppContext()
+const UploadSidebarLg = ({ handleDownload, isMaxFileLength }) => {
 	return (
 		<div className='upload-sidebar'>
-			<Upload />
-			<Button
-				className='btn-primary text-white'
-				onClick={() => handleDownload(templateRef.current)}
-			>
+			{!isMaxFileLength && <Upload />}
+			<Button className='btn-primary text-white' onClick={handleDownload}>
 				Download
 			</Button>
 		</div>

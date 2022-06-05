@@ -1,8 +1,13 @@
+import { useEffect } from 'react'
 import { Route, Routes } from 'react-router-dom'
 import { Gallery, MemeCreator, Templates, Editor } from '@/pages'
 import { Header } from '@/components'
 import './sass/style.scss'
+import { loadFonts } from './utils'
 function App() {
+	useEffect(() => {
+		loadFonts()
+	}, [])
 	return (
 		<>
 			<Header>

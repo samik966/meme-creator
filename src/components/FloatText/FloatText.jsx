@@ -1,8 +1,14 @@
 import './FloatText.scss'
-import { useRef } from 'react'
-const FloatText = ({ position, onDragStart, onInputChange, onInputBlur }) => {
+const FloatText = ({
+	position,
+	onDragStart,
+	onInputChange,
+	onInputBlur,
+	style
+}) => {
+	console.log('sdfds')
+
 	const { id, x, y, value } = position
-	const inputRef = useRef()
 	return (
 		<div
 			className='float-text'
@@ -13,14 +19,16 @@ const FloatText = ({ position, onDragStart, onInputChange, onInputBlur }) => {
 			}}
 			draggable
 			onDragStart={(e) => onDragStart(e, id)}
-      onDragEnd={(e) => e.target.style.backgroundColor = 'transparent'}
+			onDragEnd={(e) => (e.target.style.backgroundColor = 'transparent')}
 		>
 			<input
-				value={value}
-				onChange={(e) => onInputChange(e.target.value, id)}
-				onBlur={(e) => onInputBlur(e.target.value, id)}
-				className='float-text__input'
 				type='text'
+				value={value}
+				autoFocus
+				style={style}
+				onChange={(e) => onInputChange(e, id)}
+				onBlur={(e) => onInputBlur(e, id)}
+				className='float-text__input'
 			/>
 		</div>
 	)

@@ -13,7 +13,9 @@ body {
   color: var(--black);
   background-color: var(--surface);
 }
-
+#root {
+  height: 100vh;
+}
 a,
 a:hover,
 a:focus,

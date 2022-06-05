@@ -1,24 +1,29 @@
 import { useEditorContext } from '@/context'
+import { TextToolWidget } from '@/components'
 import { tools } from '../Tools'
-import Button from '../Button/Button'
+import * as Icon from 'react-icons/all'
 
 const EditSidebarLg = () => {
-	const { tool, setTool, childTool, handleChildTool } = useEditorContext()
+	const { tool, setTool, childTool, handleChildTool, inputField } =
+		useEditorContext()
 	const childTools = tools[tool]?.children
+	const textChildTools = tool === 'text' && tools[tool]?.children
+	const inputFieldExist = inputField.length > 0
 
 	const renderChildTools = () => {
-		return (childTools || []).map((child) => {
+		const childrens = tool !== 'text' && childTools
+		return (childrens || []).map((child) => {
 			const { id, icon, title, value } = child
-			const Icon = icon
+			const IconComponent = Icon[icon]
 			const isActive = childTool === id
 			return (
 				<button
 					key={id}
 					onClick={() => handleChildTool(id, value)}
-					className={`tool-item ${isActive ? 'active' : ''}`}
+					className={`tools__container__item ${isActive ? 'active' : ''}`}
 				>
-					<p title={title} className='tool-icon' type='button'>
-						<Icon />
+					<p title={title} className='tools__container__icon' type='button'>
+						{icon && <IconComponent />}
 					</p>
 					<small>{title}</small>
 				</button>
@@ -29,31 +34,50 @@ const EditSidebarLg = () => {
 		return Object.keys(tools || []).map((t) => {
 			const id = tools[t].id
 			const isActive = id === tool
-			const Icon = tools[t].icon
+			const icon = tools[t].icon
 			const title = tools[t].title
+			const IconComponent = Icon[icon]
 			return (
 				<button
 					key={id}
 					onClick={() => setTool(id)}
-					className={`tool-item ${isActive ? 'active' : ''}`}
+					className={`tools__container__item ${isActive ? 'active' : ''}`}
 				>
-					<p title={title} className='tool-icon' type='button'>
-						<Icon />
+					<p title={title} className='tools__container__icon' type='button'>
+						{icon && <IconComponent />}
 					</p>
 					<small>{title}</small>
 				</button>
 			)
 		})
 	}
+
+	const renderTextToolChild = () => {
+		if (!textChildTools || !inputFieldExist) return null
+		return (
+			<TextToolWidget
+				{...{
+					childTools,
+					childTool,
+					handleChildTool
+				}}
+			/>
+		)
+	}
 	return (
-		<div className='tool-container'>
-			<div className='tools'>{renderTools()}</div>
-			{childTools && (
-				<div className='child tools'>
-					<h4 className='tools-heading'>{tools[tool].title} Options</h4>
-					{renderChildTools()}
-				</div>
-			)}
+		<div className='tools'>
+			<div className='tools__container'>{renderTools()}</div>
+			<div className='child tools__container'>
+				{childTools && !textChildTools && (
+					<>
+						<h4 className='tools__container__heading'>
+							{tools[tool].title} Options
+						</h4>
+						{renderChildTools()}
+					</>
+				)}
+				{renderTextToolChild()}
+			</div>
 		</div>
 	)
 }

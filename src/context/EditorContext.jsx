@@ -6,12 +6,16 @@ export const EditorContextProvider = ({ children }) => {
 	const [preview, setPreview] = useState(null)
 	const [tool, setTool] = useState()
 	const [childTool, setChildTool] = useState()
-	const [cropRatio, setCropRatio] = useState()
-	const [rotateValue, setRotateValue] = useState(0)
-	const [zoomValue, setZoomValue] = useState(1)
-	const editRef = useRef(null)
+	const [cropRatio, setCropRatio] = useState() // Crop Tool
+	const [rotateValue, setRotateValue] = useState(0) // Rotate Tool
+	const [zoomValue, setZoomValue] = useState(1) // Zoom Tool
+	const [inputField, setInputField] = useState([]) // Text Tool
+
+	const previewRef = useRef(null)
 	const cropRef = useRef(null)
-	const handleChildTool = (childTool, val) => {
+	const textInputRef = useRef(null)
+
+	const handleChildTool = (childTool, val = null) => {
 		setChildTool(childTool)
 		if (tool === 'crop') {
 			setCropRatio(val)
@@ -32,6 +36,32 @@ export const EditorContextProvider = ({ children }) => {
 		}
 	}
 
+	const handleTextToolChange = (key, value, defaultValue, id) => {
+		const activeField = inputField.find((field) => field.focus)
+		if (!activeField) return
+		let isSameStyle
+		if (['textStyle'].includes(id)) {
+			isSameStyle =
+				activeField.style[key] &&
+				activeField.style[key] !== defaultValue &&
+				activeField.style[key] === value
+		} else if (['textVariant'].includes(id)) {
+			isSameStyle =
+				activeField.style[key] && activeField.style[key] !== defaultValue
+		} else {
+			isSameStyle = false // in case of colors and fontStyles
+		}
+		if (isSameStyle) {
+			activeField.style = { ...activeField.style, [key]: defaultValue }
+		} else {
+			activeField.style = { ...activeField.style, [key]: value }
+		}
+		const restInputField = inputField.filter(
+			(field) => field.id !== activeField.id
+		)
+		setInputField([...restInputField, activeField])
+	}
+
 	const handleSave = () => {
 		if (tool === 'crop') {
 			if (typeof cropRef.current !== 'undefined') {
@@ -40,7 +70,7 @@ export const EditorContextProvider = ({ children }) => {
 				setChildTool(null)
 			}
 		} else if (tool) {
-			htmlToImage(editRef.current).then((dataUrl) => {
+			htmlToImage(previewRef.current).then((dataUrl) => {
 				setPreview(dataUrl)
 			})
 			setTool(null)
@@ -56,14 +86,18 @@ export const EditorContextProvider = ({ children }) => {
 				childTool,
 				setChildTool,
 				handleChildTool,
+				handleTextToolChange,
 				handleSave,
-				editRef,
+				previewRef,
+				preview,
+				setPreview,
 				cropRef,
 				cropRatio,
 				rotateValue,
 				zoomValue,
-				preview,
-				setPreview
+				inputField,
+				setInputField,
+				textInputRef
 			}}
 		>
 			{children}

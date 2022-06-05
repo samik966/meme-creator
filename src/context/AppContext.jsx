@@ -1,19 +1,31 @@
-import { createContext, useRef, useState, useContext } from 'react'
-import { downloadLink, htmlToImage } from '@/utils'
+import { createContext, useEffect, useRef, useState, useContext } from 'react'
+import {
+	deleteFile,
+	downloadLink,
+	getFiles,
+	htmlToImage,
+	updateFiles
+} from '@/utils'
 import { useNavigate } from 'react-router-dom'
+import { useMediaQuery } from 'react-responsive'
 
 const AppContext = createContext()
 export const AppContextProvider = ({ children }) => {
+	const isMobile = useMediaQuery({ maxWidth: 767 })
+	const isDesktop = useMediaQuery({ minWidth: 768 })
 	const [template, setTemplate] = useState(
 		window.localStorage.getItem('template') || 'four'
 	)
-	const [files, setFiles] = useState(
-		window.localStorage.getItem('images')
-			? JSON.parse(window.localStorage.getItem('images'))
-			: []
-	)
+
+	const [files, setFiles] = useState([])
 	const templateRef = useRef(null)
 	const navigate = useNavigate()
+
+	useEffect(() => {
+		getFiles(setFiles).then((files) => {
+			setFiles(files)
+		})
+	}, [])
 
 	const handleEdit = (imageId) => {
 		navigate('/editor/' + imageId)
@@ -24,6 +36,7 @@ export const AppContextProvider = ({ children }) => {
 		if (index > -1) {
 			newFiles.splice(index, 1)
 		}
+		deleteFile(imageId)
 		setFiles(newFiles)
 	}
 
@@ -42,13 +55,15 @@ export const AppContextProvider = ({ children }) => {
 			}
 		}
 		setFiles(newFiles)
-		window.localStorage.setItem('images', JSON.stringify(newFiles))
+		updateFiles(newFiles)
 		navigate('/meme-creator')
 	}
 
 	return (
 		<AppContext.Provider
 			value={{
+				isMobile,
+				isDesktop,
 				templateRef,
 				template,
 				setTemplate,

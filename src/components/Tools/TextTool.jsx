@@ -1,17 +1,16 @@
-import { useState, useEffect } from 'react'
+import { useEffect } from 'react'
 import { useEditorContext } from '@/context'
 import Preview from '../Preview/Preview'
 import FloatText from '../FloatText/FloatText'
 import { v4 } from 'uuid'
 
 const TextTool = () => {
-	const { editRef } = useEditorContext()
-	const [inputField, setInputField] = useState([])
+	const { previewRef, inputField, setInputField } = useEditorContext()
 	useEffect(() => {
-		if (editRef.current) {
-			editRef.current.style.cursor = 'text'
-			editRef.current.style.position = 'relative'
-			editRef.current.style.userDrag = 'none'
+		if (previewRef.current) {
+			previewRef.current.style.cursor = 'text'
+			previewRef.current.style.position = 'relative'
+			previewRef.current.style.userDrag = 'none'
 		}
 	}, [])
 
@@ -19,13 +18,20 @@ const TextTool = () => {
 		const rect = e.target.getBoundingClientRect()
 		const posX = e.clientX - rect.left
 		const posY = e.clientY - rect.top
-		const img = editRef.current
+		const img = previewRef.current
 		const currentTarget = e.target
 		if (img === currentTarget) {
 			const id = v4()
 			const newInputField = [
 				...inputField,
-				{ id, x: posX, y: posY, value: 'Enter Your Text' }
+				{
+					id,
+					x: posX,
+					y: posY,
+					value: 'Enter Your Text',
+					focus: true,
+					style: { color: '#000000' }
+				}
 			]
 			setInputField(newInputField)
 		}
@@ -47,20 +53,30 @@ const TextTool = () => {
 		setInputField(newInputField)
 	}
 
-	const handleInputChange = (value, id) => {
+	const handleInputChange = (e, id) => {
 		const newInputField = [...inputField]
 		newInputField.forEach((item) => {
 			if (item.id === id) {
-				item.value = value
+				item.value = e.target.value
 			}
 		})
 		setInputField(newInputField)
 	}
 
-	const handleInputBlur = (value, id) => {
-		if (value.trim() === '') {
-			const newInputField = inputField.filter((item) => item.id !== id)
+	const handleInputBlur = (e, id) => {
+		let newInputField = inputField.filter((item) => item.id !== id)
+		if (e.target.value.trim() === '') {
 			setInputField(newInputField)
+		} else {
+			const blurredInput = inputField.find((item) => item.id === id)
+			if (
+				e.relatedTarget &&
+				e.relatedTarget.className === 'float-text__input'
+			) {
+				blurredInput.focus = false
+				newInputField = [...newInputField, blurredInput]
+				setInputField(newInputField)
+			}
 		}
 	}
 
@@ -74,6 +90,7 @@ const TextTool = () => {
 				<FloatText
 					key={field.id}
 					position={field}
+					style={field.style}
 					onInputChange={handleInputChange}
 					onInputBlur={handleInputBlur}
 					onDragStart={handleDragStart}

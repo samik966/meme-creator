@@ -1,11 +1,12 @@
+import { useState } from 'react'
 import { useAppContext } from '@/context'
-import { TEMPLATE_CONFIG, imageToDataUrl } from '@/utils'
+import { TEMPLATE_CONFIG, imageToDataUrl, addFile } from '@/utils'
 import { v4 as uuidv4 } from 'uuid'
 import './Upload.scss'
-
-
-const Upload = () => {
+import { Loading } from '..'
+const Upload = ({ className = '' }) => {
 	const { template, files, setFiles } = useAppContext()
+	const [loader, setLoader] = useState(false)
 	const handleChange = (e) => {
 		const allowedLength = TEMPLATE_CONFIG[template].size
 		if (e.target.files && files.length < allowedLength) {
@@ -14,6 +15,7 @@ const Upload = () => {
 				filesArr.map(
 					(file) =>
 						new Promise((resolve, _reject) => {
+							setLoader(true)
 							imageToDataUrl(file, (dataUrl) => {
 								resolve({
 									id: uuidv4(),
@@ -24,17 +26,18 @@ const Upload = () => {
 						})
 				)
 			).then((dataUrls) => {
-				window.localStorage.setItem('images', JSON.stringify([...files, ...dataUrls]))
+				setLoader(false)
+				addFile(dataUrls, files)
 				setFiles([...files, ...dataUrls])
 			})
 		} else {
 			alert(`You can upload a maximum of ${allowedLength} files`)
 		}
 		e.target.value = ''
-
 	}
 	return (
 		<div className='upload'>
+			{loader && <Loading />}
 			<input
 				onChange={handleChange}
 				className='upload__input'
@@ -44,7 +47,7 @@ const Upload = () => {
 				accept='image/*'
 				multiple
 			/>
-			<label className='upload__label' htmlFor='file'>
+			<label className={`upload__label ${className}`} htmlFor='file'>
 				<svg
 					xmlns='http://www.w3.org/2000/svg'
 					width='24'

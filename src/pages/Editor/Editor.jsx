@@ -1,6 +1,6 @@
 import { Suspense, useEffect } from 'react'
-import { Navigate, useNavigate, useParams } from 'react-router-dom'
-import { Preview, Sidebar, tools } from '@/components'
+import { useNavigate, useParams } from 'react-router-dom'
+import { Loading, Preview, Sidebar, tools } from '@/components'
 import { useAppContext, useEditorContext } from '@/context'
 import './Editor.scss'
 
@@ -22,7 +22,7 @@ const Editor = () => {
 
 	return (
 		<div className='editor-container'>
-			<Suspense fallback={<div>Loading...</div>}>
+			<Suspense fallback={<Loading />}>
 				<div className='editPageContainer'>
 					<div className='imgContainer'>
 						{tool ? <ToolComponent /> : <Preview />}

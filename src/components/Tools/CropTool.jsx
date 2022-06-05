@@ -34,6 +34,7 @@ const CropTool = () => {
 				minCropBoxWidth={10}
 				background={true}
 				responsive={true}
+				cropBoxResizable
 				checkOrientation={false}
 			/>
 		</div>

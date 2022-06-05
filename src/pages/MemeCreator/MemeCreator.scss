@@ -1,11 +1,12 @@
 .meme-creator {
   display: flex;
   justify-content: space-between;
-  height: calc(100vh - 51px);
+  height: calc(100% - 51px);
 }
 
 @media screen and (max-width: 768px) {
   .meme-creator {
+    padding: 50px 0;
     flex-direction: column;
   }
 }

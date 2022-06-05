@@ -1,5 +1,5 @@
 import { Suspense, useRef } from 'react'
-import { templates, Button } from '@/components'
+import { templates, Button, Loading } from '@/components'
 import { useAppContext } from '@/context'
 import './Form.scss'
 
@@ -20,7 +20,7 @@ const Form = () => {
 
 	const Template = templates[template].component
 	return (
-		<Suspense fallback={<div>Loading...</div>}>
+		<Suspense fallback={<Loading />}>
 			<form
 				className='form'
 				method='post'

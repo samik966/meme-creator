@@ -4,16 +4,17 @@ import FloatText from '../FloatText/FloatText'
 import './Preview.scss'
 
 const Preview = ({ style, children, ...restProps }) => {
-	const { editRef, preview } = useEditorContext()
+	const { previewRef, preview } = useEditorContext()
 	return (
 		<div
-			ref={editRef}
+			ref={previewRef}
 			className='preview__container'
 			style={{
 				backgroundImage: `url(${preview})`,
 				backgroundSize: 'contain',
 				backgroundPosition: 'center',
-				backgroundRepeat: 'no-repeat'
+				backgroundRepeat: 'no-repeat',
+				...style
 			}}
 			{...restProps}
 		>
