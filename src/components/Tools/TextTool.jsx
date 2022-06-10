@@ -5,7 +5,7 @@ import FloatText from '../FloatText/FloatText'
 import { v4 } from 'uuid'
 
 const TextTool = () => {
-	const { previewRef, inputField, setInputField } = useEditorContext()
+	const { previewRef, inputField, setInputField, setFocusInput } = useEditorContext()
 	useEffect(() => {
 		if (previewRef.current) {
 			previewRef.current.style.cursor = 'text'
@@ -29,10 +29,10 @@ const TextTool = () => {
 					x: posX,
 					y: posY,
 					value: 'Enter Your Text',
-					focus: true,
-					style: { color: '#000000' }
+					style: { color: '#000000', fontFamily: 'Montserrat', fontSize: '16px' }
 				}
 			]
+			setFocusInput(id)
 			setInputField(newInputField)
 		}
 	}
@@ -64,19 +64,9 @@ const TextTool = () => {
 	}
 
 	const handleInputBlur = (e, id) => {
-		let newInputField = inputField.filter((item) => item.id !== id)
 		if (e.target.value.trim() === '') {
+			let newInputField = inputField.filter((item) => item.id !== id)
 			setInputField(newInputField)
-		} else {
-			const blurredInput = inputField.find((item) => item.id === id)
-			if (
-				e.relatedTarget &&
-				e.relatedTarget.className === 'float-text__input'
-			) {
-				blurredInput.focus = false
-				newInputField = [...newInputField, blurredInput]
-				setInputField(newInputField)
-			}
 		}
 	}
 
@@ -89,10 +79,10 @@ const TextTool = () => {
 			{inputField.map((field) => (
 				<FloatText
 					key={field.id}
-					position={field}
-					style={field.style}
+					field={field}
 					onInputChange={handleInputChange}
 					onInputBlur={handleInputBlur}
+					onHandleFocus={() => setFocusInput(field.id)}
 					onDragStart={handleDragStart}
 				/>
 			))}

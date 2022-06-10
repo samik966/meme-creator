@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useAppContext } from '@/context'
-import { TEMPLATE_CONFIG, imageToDataUrl, addFile } from '@/utils'
+import { layouts, imageToDataUrl, addFile } from '@/utils'
 import { v4 as uuidv4 } from 'uuid'
 import './Upload.scss'
 import { Loading } from '..'
@@ -8,7 +8,7 @@ const Upload = ({ className = '' }) => {
 	const { template, files, setFiles } = useAppContext()
 	const [loader, setLoader] = useState(false)
 	const handleChange = (e) => {
-		const allowedLength = TEMPLATE_CONFIG[template].size
+		const allowedLength = layouts[template].size
 		if (e.target.files && files.length < allowedLength) {
 			const filesArr = [...e.target.files]
 			Promise.all(

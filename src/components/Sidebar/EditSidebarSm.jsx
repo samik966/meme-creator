@@ -1,7 +1,7 @@
 import { useEditorContext } from '@/context'
 import TextToolWidget from '../TextToolWidget/TextToolWidget'
-import { tools } from '../Tools'
-import * as Icon from 'react-icons/all'
+import { tools } from '@/utils'
+import ToolButton from './ToolButton'
 
 const EditSidebarSm = () => {
 	const { tool, setTool, childTool, handleChildTool, inputField } =
@@ -13,50 +13,27 @@ const EditSidebarSm = () => {
 	const renderChildTools = () => {
 		const childrens = tool !== 'text' && childTools
 		return (childrens || []).map((child) => {
-			const { id, icon, title, value } = child
-			const IconComponent = Icon[icon]
-			const isActive = childTool === id
+			const { id, value } = child
 			return (
-				<button
+				<ToolButton
 					key={id}
-					onClick={() => handleChildTool(id, value)}
-					className={`tools__container__item ${isActive ? 'active' : ''}`}
-				>
-					<p
-						title={title}
-						className='tools__container__item__icon'
-						type='button'
-					>
-						{icon && <IconComponent />}
-					</p>
-					<small>{title}</small>
-				</button>
+					tool={child}
+					activeTool={childTool}
+					handleClick={() => handleChildTool(id, value)}
+				/>
 			)
 		})
 	}
 	const renderTools = () => {
 		return Object.keys(tools || []).map((t) => {
-			const id = tools[t].id
-			const isActive = id === tool
-			const icon = tools[t].icon
-			const title = tools[t].title
-			const IconComponent = Icon[icon]
-
+			const { id } = tools[t]
 			return (
-				<button
+				<ToolButton
 					key={id}
-					onClick={() => setTool(id)}
-					className={`tools__container__item ${isActive ? 'active' : ''}`}
-				>
-					<p
-						title={title}
-						className='tools__container__item__icon'
-						type='button'
-					>
-						{icon && <IconComponent />}
-					</p>
-					<small>{title}</small>
-				</button>
+					tool={tools[t]}
+					activeTool={tool}
+					handleClick={() => setTool(id)}
+				/>
 			)
 		})
 	}

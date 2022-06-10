@@ -1,4 +1,3 @@
-import { useRef } from 'react'
 import { IoIosArrowBack, IoIosSave, IoIosArrowDropdown } from 'react-icons/io'
 import Button from '../Button/Button'
 import EditSidebarSm from './EditSidebarSm'

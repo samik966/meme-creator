@@ -1,6 +1,4 @@
 import { useEditorContext } from '@/context'
-import { useEffect } from 'react'
-import FloatText from '../FloatText/FloatText'
 import './Preview.scss'
 
 const Preview = ({ style, children, ...restProps }) => {

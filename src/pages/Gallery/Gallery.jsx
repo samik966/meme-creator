@@ -10,7 +10,7 @@ const Gallery = () => {
 			<Footer>
 				<Button
 					className='btn-primary anim-float text-white'
-					style={{letterSpacing: '0.2rem'}}
+					style={{ letterSpacing: '0.2rem' }}
 					onClick={() => navigate('/choose-template')}
 				>
 					Create Your Own Meme

@@ -1,9 +1,9 @@
 import { useEffect } from 'react'
 import { Route, Routes } from 'react-router-dom'
-import { Gallery, MemeCreator, Templates, Editor } from '@/pages'
+import { Editor, Gallery, MemeCreator, LayoutTemplates } from '@/pages'
 import { Header } from '@/components'
-import './sass/style.scss'
 import { loadFonts } from './utils'
+import './sass/style.scss'
 function App() {
 	useEffect(() => {
 		loadFonts()
@@ -19,7 +19,7 @@ function App() {
 			</Header>
 			<Routes>
 				<Route path='/' element={<Gallery />} />
-				<Route path='/choose-template' element={<Templates />} />
+				<Route path='/choose-template' element={<LayoutTemplates />} />
 				<Route path='/meme-creator' element={<MemeCreator />} />
 				<Route path='/editor/:id' element={<Editor />} />
 			</Routes>

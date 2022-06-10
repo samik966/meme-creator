@@ -30,7 +30,7 @@ const FontStyle = ({ id, childrens, activeField, handleTextToolChange }) => {
 		})
 	}
 
-	return <div className='fontStyle__container'>{renderFontStyles()}</div>
+	return <div className='widget__container'>{renderFontStyles()}</div>
 }
 
 export default FontStyle

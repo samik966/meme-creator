@@ -22,7 +22,7 @@ const Colors = ({ id, childrens, activeField, handleTextToolChange }) => {
 		})
 	}
 
-	return <div className='colors__container'>{renderColorStyles()}</div>
+	return <div className='widget__container'>{renderColorStyles()}</div>
 }
 
 export default Colors

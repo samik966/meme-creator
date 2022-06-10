@@ -1,11 +1,18 @@
 import { useAppContext } from '@/context'
-import { TEMPLATE_CONFIG } from '@/utils'
+import { layouts } from '@/utils'
 import EmptyLayout from './EmptyLayout'
 import LayoutTool from './LayoutTool'
+import './Layout.scss'
 
-const Layout = ({ images, templateRef, handleDelete, handleEdit }) => {
-	const { template } = useAppContext()
-	const { size, className } = TEMPLATE_CONFIG[template]
+const Layout = () => {
+	const {
+		template,
+		files: images,
+		templateRef,
+		handleDelete,
+		handleEdit
+	} = useAppContext()
+	const { size, className } = layouts[template]
 	const difference = size - images.length >= 0 ? size - images.length : 0
 	const containerClassName = `layoutContainer ${className}`
 
@@ -16,7 +23,7 @@ const Layout = ({ images, templateRef, handleDelete, handleEdit }) => {
 			</div>
 		)
 	}
-	
+
 	return (
 		<div className={containerClassName} ref={templateRef}>
 			{images.slice(0, size).map(({ id, file }, idx) => (

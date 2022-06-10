@@ -1,7 +1,8 @@
-import { Suspense, useEffect } from 'react'
+import { useEffect } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
-import { Loading, Preview, Sidebar, tools } from '@/components'
+import { Preview, Sidebar, ToolsMapper } from '@/components'
 import { useAppContext, useEditorContext } from '@/context'
+import { tools } from '@/utils'
 import './Editor.scss'
 
 const Editor = () => {
@@ -18,17 +19,15 @@ const Editor = () => {
 		}
 	}, [id])
 
-	const ToolComponent = tools[tool]?.component
-
+	const component = tools[tool]?.component
+	const ToolComponent = ToolsMapper[component]
 	return (
 		<div className='editor-container'>
-			<Suspense fallback={<Loading />}>
-				<div className='editPageContainer'>
-					<div className='imgContainer'>
-						{tool ? <ToolComponent /> : <Preview />}
-					</div>
+			<div className='editPageContainer'>
+				<div className='imgContainer'>
+					{tool ? <ToolComponent /> : <Preview />}
 				</div>
-			</Suspense>
+			</div>
 			<Sidebar />
 		</div>
 	)

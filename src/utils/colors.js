@@ -7,12 +7,9 @@ export function rgbToHex (rgb) {
   if (!rgb) {
     return ''
   }
-  console.log(rgb)
   const [r, g, b] = rgb.replace(/[^\d,]/g, '').split(',').map(Number)
   return '#' + componentToHex(r) + componentToHex(g) + componentToHex(b)
 }
-
-console.log(rgbToHex(null))
 
 export function hexToRgb (hex) {
   var result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex)

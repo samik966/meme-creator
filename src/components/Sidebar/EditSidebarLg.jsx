@@ -1,6 +1,6 @@
 import { useEditorContext } from '@/context'
 import { TextToolWidget } from '@/components'
-import { tools } from '../Tools'
+import { tools } from '@/utils'
 import * as Icon from 'react-icons/all'
 
 const EditSidebarLg = () => {

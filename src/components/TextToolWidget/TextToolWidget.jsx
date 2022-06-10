@@ -1,28 +1,26 @@
+import * as Icons from 'react-icons/all'
 import { useEditorContext } from '@/context'
-import { Suspense, lazy } from 'react'
-import { Loading } from '..'
+import TextWidgetMapper from './TextWidgetMapper'
 import './TextToolWidget.scss'
+import ToolButton from '../Sidebar/ToolButton'
 
 const TextToolWidget = ({ childTools, childTool, handleChildTool }) => {
-	const { inputField, handleTextToolChange } = useEditorContext()
-	const activeField = inputField.find((field) => field.focus)
+	const { inputField, handleTextToolChange, focusInput } = useEditorContext()
+	const activeField = inputField.find((field) => field.id === focusInput)
 
 	const renderComponent = () => {
 		return (childTools || []).map((tool) => {
-			const { id, title, component } = tool
-			const Component = lazy(() =>
-				import(/* @vite-ignore */ `./${component}.jsx`)
-			)
+			const { id, component } = tool
+			const Component = TextWidgetMapper[component]
 			const isActive = id === childTool
 			return (
-				<div
-					key={id}
-					className={`${id}__widget`}
-					onClick={() => handleChildTool(id)}
-				>
-					<div className={`${id}__widget__heading ${isActive ? 'active' : ''}`}>
-						{title}
-					</div>
+				<div key={id} className={`widget`}>
+					<ToolButton
+						tool={tool}
+						activeTool={childTool}
+						handleClick={() => handleChildTool(id)}
+						className='text-tool-widget__button'
+					/>
 					{isActive && (
 						<Component
 							id={id}
@@ -35,11 +33,7 @@ const TextToolWidget = ({ childTools, childTool, handleChildTool }) => {
 			)
 		})
 	}
-	return (
-		<Suspense fallback={<Loading />}>
-			<div className='text-tool__widgets'>{renderComponent()}</div>
-		</Suspense>
-	)
+	return renderComponent()
 }
 
 export default TextToolWidget

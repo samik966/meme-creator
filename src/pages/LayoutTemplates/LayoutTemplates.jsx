@@ -1,10 +1,11 @@
-import { Button, Footer, templates, Title } from '@/components'
-import { useAppContext } from '@/context'
-import { RiCheckLine, RiArrowRightSLine } from 'react-icons/ri'
-import './Templates.scss'
 import { useNavigate } from 'react-router-dom'
+import * as Icons from 'react-icons/all'
+import { Button, Footer, Title } from '@/components'
+import { useAppContext } from '@/context'
+import { layouts } from '@/utils'
+import './LayoutTemplates.scss'
 
-const Templates = () => {
+const LayoutTemplates = () => {
 	const { template, setTemplate } = useAppContext()
 	const navigate = useNavigate()
 	const handleClick = (temp) => {
@@ -13,13 +14,13 @@ const Templates = () => {
 	}
 
 	const renderTemplates = () => {
-		return Object.keys(templates || []).map((temp) => {
+		return Object.keys(layouts || []).map((temp) => {
 			const isActive = temp === template
-			const { icon } = templates[temp]
-			const Icon = icon
+			const { icon } = layouts[temp]
+			const Icon = Icons[icon]
 			return (
 				<div key={temp} className={`img-container ${isActive ? 'active' : ''}`}>
-					{isActive && <RiCheckLine className='active-icon' />}
+					{isActive && <Icons.RiCheckLine className='active-icon' />}
 					<Icon onClick={() => handleClick(temp)} />
 				</div>
 			)
@@ -35,7 +36,7 @@ const Templates = () => {
 						className='btn-primary anim-float text-white'
 						style={{ letterSpacing: '0.2rem' }}
 						onClick={() => navigate('/meme-creator')}
-						icon={<RiArrowRightSLine style={{ fontSize: '18px' }} />}
+						icon={<Icons.RiArrowRightSLine style={{ fontSize: '18px' }} />}
 						iconPos='right'
 					>
 						Proceed
@@ -46,4 +47,4 @@ const Templates = () => {
 	)
 }
 
-export default Templates
+export default LayoutTemplates

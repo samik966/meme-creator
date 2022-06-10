@@ -1,14 +1,12 @@
 import './FloatText.scss'
 const FloatText = ({
-	position,
+	field,
 	onDragStart,
 	onInputChange,
 	onInputBlur,
-	style
+	onHandleFocus
 }) => {
-	console.log('sdfds')
-
-	const { id, x, y, value } = position
+	const { id, x, y, value, style } = field
 	return (
 		<div
 			className='float-text'
@@ -28,6 +26,7 @@ const FloatText = ({
 				style={style}
 				onChange={(e) => onInputChange(e, id)}
 				onBlur={(e) => onInputBlur(e, id)}
+				onFocus={onHandleFocus}
 				className='float-text__input'
 			/>
 		</div>

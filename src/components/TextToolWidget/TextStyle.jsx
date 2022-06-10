@@ -10,6 +10,7 @@ const TextStyle = ({ id, childrens, activeField, handleTextToolChange }) => {
 			return (
 				<button
 					key={title}
+					title={title}
 					onClick={() => handleTextToolChange(key, value, defaultValue, id)}
 					className={`btn-shadow ${isActive ? 'active' : ''}`}
 				>
@@ -30,7 +31,7 @@ const TextStyle = ({ id, childrens, activeField, handleTextToolChange }) => {
 			)
 		})
 	}
-	return <div className='textStyle__container'>{renderTextStyles()}</div>
+	return <div className='widget__container'>{renderTextStyles()}</div>
 }
 
 export default TextStyle

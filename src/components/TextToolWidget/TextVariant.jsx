@@ -10,6 +10,7 @@ const TextVariant = ({ id, childrens, activeField, handleTextToolChange }) => {
 			return (
 				<button
 					key={title}
+					title={title}
 					onClick={() => handleTextToolChange(key, value, defaultValue, id)}
 					className={`btn-shadow ${isActive ? 'active' : ''}`}
 				>
@@ -26,7 +27,7 @@ const TextVariant = ({ id, childrens, activeField, handleTextToolChange }) => {
 			return renderItems(values, value)
 		})
 	}
-	return <div className='textVariant__container'>{renderVariantStyles()}</div>
+	return <div className='widget__container'>{renderVariantStyles()}</div>
 }
 
 export default TextVariant

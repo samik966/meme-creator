@@ -1,8 +1,8 @@
-import { Form, Sidebar } from '@/components'
+import { Layout, Sidebar } from '@/components'
 import './MemeCreator.scss'
 const MemeCreator = () => (
 	<div className='meme-creator'>
-		<Form />
+		<Layout />
 		<Sidebar />
 	</div>
 )

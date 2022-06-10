@@ -1,5 +1,5 @@
 import { htmlToImage } from '@/utils'
-import { useState, useRef, createContext, useContext } from 'react'
+import { createContext, useContext, useRef, useState } from 'react'
 
 const EditorContext = createContext()
 export const EditorContextProvider = ({ children }) => {
@@ -10,10 +10,9 @@ export const EditorContextProvider = ({ children }) => {
 	const [rotateValue, setRotateValue] = useState(0) // Rotate Tool
 	const [zoomValue, setZoomValue] = useState(1) // Zoom Tool
 	const [inputField, setInputField] = useState([]) // Text Tool
-
+	const [focusInput, setFocusInput] = useState(null) // Text Tool
 	const previewRef = useRef(null)
 	const cropRef = useRef(null)
-	const textInputRef = useRef(null)
 
 	const handleChildTool = (childTool, val = null) => {
 		setChildTool(childTool)
@@ -37,7 +36,7 @@ export const EditorContextProvider = ({ children }) => {
 	}
 
 	const handleTextToolChange = (key, value, defaultValue, id) => {
-		const activeField = inputField.find((field) => field.focus)
+		const activeField = inputField.find((field) => field.id === focusInput)
 		if (!activeField) return
 		let isSameStyle
 		if (['textStyle'].includes(id)) {
@@ -77,29 +76,28 @@ export const EditorContextProvider = ({ children }) => {
 			setChildTool(null)
 		}
 	}
-
+	const memoizedValue = {
+		tool,
+		setTool,
+		childTool,
+		setChildTool,
+		handleChildTool,
+		handleTextToolChange,
+		handleSave,
+		previewRef,
+		preview,
+		setPreview,
+		cropRef,
+		cropRatio,
+		rotateValue,
+		zoomValue,
+		inputField,
+		setInputField,
+		focusInput,
+		setFocusInput
+	}
 	return (
-		<EditorContext.Provider
-			value={{
-				tool,
-				setTool,
-				childTool,
-				setChildTool,
-				handleChildTool,
-				handleTextToolChange,
-				handleSave,
-				previewRef,
-				preview,
-				setPreview,
-				cropRef,
-				cropRatio,
-				rotateValue,
-				zoomValue,
-				inputField,
-				setInputField,
-				textInputRef
-			}}
-		>
+		<EditorContext.Provider value={memoizedValue}>
 			{children}
 		</EditorContext.Provider>
 	)

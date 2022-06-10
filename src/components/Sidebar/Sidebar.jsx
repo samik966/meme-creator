@@ -1,9 +1,9 @@
 import { useEffect } from 'react'
-import { useAppContext, useEditorContext } from '@/context'
-import { TEMPLATE_CONFIG } from '@/utils'
 import { useNavigate, useParams } from 'react-router-dom'
+import { useAppContext, useEditorContext } from '@/context'
 import SidebarLg from './SidebarLg'
 import SidebarSm from './SidebarSm'
+import { layouts } from '@/utils'
 
 const Sidebar = () => {
 	const {
@@ -18,7 +18,7 @@ const Sidebar = () => {
 	const { tool, setTool, handleSave, preview } = useEditorContext()
 	const navigate = useNavigate()
 	const { id } = useParams()
-	const allowedLength = TEMPLATE_CONFIG[template].size
+	const allowedLength = layouts[template].size
 	const isMaxFileLength = files.length === allowedLength
 
 	const changeTopBarPosition = () => {
