@@ -1,23 +1,32 @@
+import { useDrag } from '@use-gesture/react'
+import { FiMove, FiX } from 'react-icons/fi'
+import { useEditorContext } from '@/context'
+
 import './FloatText.scss'
 const FloatText = ({
 	field,
-	onDragStart,
 	onInputChange,
 	onInputBlur,
-	onHandleFocus
+	onHandleFocus,
+	onInputDelete,
+	handleDrag
 }) => {
 	const { id, x, y, value, style } = field
+	const { previewRef } = useEditorContext()
+
+	const bind = useDrag((state) => handleDrag(state), {
+		from: [x, y],
+		bounds: previewRef,
+		filterTaps: true
+	})
+
 	return (
 		<div
 			className='float-text'
+			{...bind(id)}
 			style={{
-				top: `${y}px`,
-				left: `${x}px`,
-				cursor: 'move'
+				transform: `translate(${x}px, ${y}px)`
 			}}
-			draggable
-			onDragStart={(e) => onDragStart(e, id)}
-			onDragEnd={(e) => (e.target.style.backgroundColor = 'transparent')}
 		>
 			<input
 				type='text'
@@ -29,6 +38,13 @@ const FloatText = ({
 				onFocus={onHandleFocus}
 				className='float-text__input'
 			/>
+
+			<button className='float-text__drag'>
+				<FiMove color='red' />
+			</button>
+			<button className='float-text__close' onClick={() => onInputDelete(id)}>
+				<FiX />
+			</button>
 		</div>
 	)
 }

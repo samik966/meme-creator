@@ -40,7 +40,24 @@ a:active {
 .anim-float {
   animation: floating 1.5s ease-in-out infinite alternate;
 }
+::-webkit-scrollbar {
+  width: 0.7em;
+  height: 0.5em;
+}
 
+::-webkit-scrollbar-track {
+  background-color: rgba(0, 0, 0, 0.2);
+}
+::-webkit-scrollbar-thumb {
+  background-color: rgba(0, 0, 0, 0.4);
+  border-radius: 100vw;
+
+}
+
+@supports (scrollbar-color: red blue) {
+  * {
+  }
+}
 @keyframes floating {
   0% {
     transform: translateY(0);

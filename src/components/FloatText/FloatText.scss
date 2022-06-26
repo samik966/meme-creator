@@ -1,15 +1,47 @@
 .float-text {
   position: absolute;
-  cursor: move;
-  padding: 0.2rem;
+  padding: 0.5rem;
   &:focus-within {
-  border: 1px dashed #ccc;
-
+    border: 1px dashed #ccc;
+  }
+  &__drag {
+    appearance: none;
+    position: absolute;
+    border: none;
+    outline: none;
+    padding: 0.2rem;
+    border-radius: 50%;
+    background-color: white;
+    display: flex;
+    left: -10px;
+    top: -10px;
+    justify-content: center;
+    align-items: center;
+    cursor: move;
   }
   &__input {
     background-color: transparent;
     border: none;
     font-size: 16px;
+    position: relative;
   }
 
+  &__close {
+    appearance: none;
+    cursor: pointer;
+    background-color: rgba(0, 0, 0, 0.5);
+    border: none;
+    outline: none;
+    position: absolute;
+    right: -10px;
+    top: -10px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    padding: 0.2rem;
+    color: var(--white);
+    svg {
+      margin-right: 0.3px;
+    }
+  }
 }

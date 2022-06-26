@@ -1,4 +1,5 @@
 import { FONTS, range } from '@/utils'
+import { colors } from './colors'
 
 export const tools = {
   crop: {
@@ -101,21 +102,7 @@ export const tools = {
             key: 'color',
             value: '#000000',
             values: [
-              '#000000',
-              '#FFFFFF',
-              '#FF0000',
-              '#00FF00',
-              '#0000FF',
-              '#FFFF00',
-              '#00FFFF',
-              '#FF00FF',
-              '#C0C0C0',
-              '#808080',
-              '#800000',
-              '#808000',
-              '#008000',
-              '#800080',
-              '#008080'
+              ...colors
             ]
           }
         }

@@ -8,6 +8,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@use-gesture/react": "^10.2.16",
     "html2canvas": "^1.4.1",
     "react": "^17.0.2",
     "react-cropper": "^2.1.8",
