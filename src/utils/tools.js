@@ -83,6 +83,12 @@ export const tools = {
         icon: 'AiOutlineZoomOut',
         title: 'Zoom Out',
         value: -0.1
+      },
+      {
+        id: 'zoomReset',
+        icon: 'AiOutlineSearch',
+        title: 'Reset',
+        value: null
       }
     ]
   },

@@ -1,9 +1,12 @@
 import { Layout, Sidebar } from '@/components'
+import { SidebarContextProvider } from '@/context'
 import './MemeCreator.scss'
 const MemeCreator = () => (
 	<div className='meme-creator'>
 		<Layout />
-		<Sidebar />
+		<SidebarContextProvider>
+			<Sidebar />
+		</SidebarContextProvider>
 	</div>
 )
 

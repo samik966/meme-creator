@@ -30,6 +30,8 @@ export const EditorContextProvider = ({ children }) => {
 				newValue = 0.5
 			} else if (newValue > 2) {
 				newValue = 2
+			} else if (val === null) {
+				newValue = 1
 			}
 			setZoomValue(newValue)
 		}
@@ -76,7 +78,7 @@ export const EditorContextProvider = ({ children }) => {
 			setChildTool(null)
 		}
 	}
-	const memoizedValue = {
+	const value = {
 		tool,
 		setTool,
 		childTool,
@@ -97,7 +99,7 @@ export const EditorContextProvider = ({ children }) => {
 		setFocusInput
 	}
 	return (
-		<EditorContext.Provider value={memoizedValue}>
+		<EditorContext.Provider value={value}>
 			{children}
 		</EditorContext.Provider>
 	)

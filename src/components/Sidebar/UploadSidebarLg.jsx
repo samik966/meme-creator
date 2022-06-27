@@ -1,11 +1,12 @@
-import Button from '../Button/Button'
-import Upload from '../Upload/Upload'
+import { useSidebarContext } from '@/context'
+import { Button, Upload } from '@/components'
 
-const UploadSidebarLg = ({ handleDownload, isMaxFileLength }) => {
+const UploadSidebarLg = () => {
+	const { handleDownload, isMaxFileLength } = useSidebarContext()
 	return (
 		<div className='upload-sidebar'>
 			{!isMaxFileLength && <Upload />}
-			<Button className='btn-primary text-white' onClick={handleDownload}>
+			<Button className='btn-primary btn-text-invert' onClick={handleDownload}>
 				Download
 			</Button>
 		</div>

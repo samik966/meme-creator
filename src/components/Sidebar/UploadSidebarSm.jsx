@@ -1,5 +1,4 @@
-import Footer from '../Footer/Footer'
-import Upload from '../Upload/Upload'
+import { Footer, Upload } from '@/components'
 
 const UploadSidebarSm = () => {
 	return (

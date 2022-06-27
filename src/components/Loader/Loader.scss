@@ -8,8 +8,8 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  background-color: var(--white);
-  color: var(--black);
+  background-color: rgb(var(--surface));
+  color: rgb(var(--text));
   z-index: 10;
 }
 

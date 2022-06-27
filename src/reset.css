@@ -6,12 +6,21 @@
   /* transition: 0.25s all; */
 }
 
+:root {
+  /* --white: 249, 249, 249;
+  --black: 33, 33, 33;
+  --gray: 120, 122, 145;
+  --primary: 254, 147, 140; */
+  --shadow: 0 4px 24px 0 rgba(34, 41, 47, 0.1);
+}
+
 body {
   font-family: "Montserrat", sans-serif;
   font-size: 16px;
   line-height: 1.5;
-  color: var(--black);
-  background-color: var(--surface);
+  background-color: rgb(var(--paper));
+  color: rgb(var(--text));
+  -webkit-tap-highlight-color: transparent;
 }
 #root {
   height: 100vh;
@@ -44,20 +53,14 @@ a:active {
   width: 0.7em;
   height: 0.5em;
 }
-
 ::-webkit-scrollbar-track {
   background-color: rgba(0, 0, 0, 0.2);
 }
 ::-webkit-scrollbar-thumb {
   background-color: rgba(0, 0, 0, 0.4);
   border-radius: 100vw;
-
 }
 
-@supports (scrollbar-color: red blue) {
-  * {
-  }
-}
 @keyframes floating {
   0% {
     transform: translateY(0);
@@ -102,10 +105,10 @@ a:active {
     font-size: 1.1rem;
   }
   h4 {
-    font-size: 1rem;
+    font-size: 0.8rem;
   }
   a {
-    font-size: 0.9rem;
+    font-size: 0.7rem;
   }
 }
 
@@ -120,7 +123,7 @@ a:active {
     font-size: 1.3rem;
   }
   h4 {
-    font-size: 1.25rem;
+    font-size: 1.2rem;
   }
   a {
     font-size: 1rem;
@@ -135,13 +138,13 @@ a:active {
     font-size: 1.4rem;
   }
   h3 {
-    font-size: 1.35rem;
-  }
-  h4 {
     font-size: 1.3rem;
   }
+  h4 {
+    font-size: 1.2rem;
+  }
   a {
-    font-size: 1.15rem;
+    font-size: 1rem;
   }
 }
 
@@ -156,9 +159,9 @@ a:active {
     font-size: 1.4rem;
   }
   h4 {
-    font-size: 1.35rem;
+    font-size: 1.2rem;
   }
   a {
-    font-size: 1.2rem;
+    font-size: 1rem;
   }
 }

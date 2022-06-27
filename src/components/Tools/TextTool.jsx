@@ -1,8 +1,8 @@
 import { useEffect } from 'react'
 import { useEditorContext } from '@/context'
-import Preview from '../Preview/Preview'
-import FloatText from '../FloatText/FloatText'
+import { Preview, FloatText } from '@/components'
 import { v4 } from 'uuid'
+
 const TextTool = () => {
 	const { previewRef, inputField, setInputField, setFocusInput } =
 		useEditorContext()

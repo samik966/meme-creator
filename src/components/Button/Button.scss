@@ -26,8 +26,35 @@
   }
 
   &.btn-outline {
-    border: 1px solid white;
+    border-width: 1px;
+    border-style: solid;
+    border-color: var(--border-color);
     padding: 0 2rem;
-    color: white;
+  }
+
+  &.btn-outline-primary {
+    border-color: rgb(var(--primary));
+    color: rgb(var(--primary));
+  }
+  &.btn-outline-secondary {
+    border-color: rgb(var(--secondary));
+    color: rgb(var(--secondary));
+  }
+
+  &.btn-primary {
+    background-color: rgb(var(--primary));
+  }
+  &.btn-secondary {
+    background-color: rgb(var(--secondary));
+  }
+
+  &.btn-text {
+    color: rgb(var(--text));
+    --border-color: rgb(var(--text))
+  }
+  &.btn-text-invert {
+    color: rgb(var(--invert-text));
+    --border-color: rgb(var(--invert-text))
+
   }
 }

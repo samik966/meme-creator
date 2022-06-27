@@ -20,6 +20,11 @@ export function hexToRgb (hex) {
   } : null
 }
 
+export const colorsNumeric = (hex) => {
+  const {r, g, b} = hexToRgb(hex)
+  return [r, g, b]
+}
+
 export const colors = [
   '#FFFFFF',
   '#EEEEEE',

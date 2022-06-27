@@ -1,5 +1,5 @@
 import { useEditorContext } from '@/context'
-import Preview from '../Preview/Preview'
+import { Preview } from '@/components'
 
 const ZoomTool = () => {
 	const { zoomValue } = useEditorContext()

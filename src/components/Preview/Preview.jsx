@@ -6,7 +6,6 @@ const Preview = ({ style, children, ...restProps }) => {
 	return (
 		<div
 			ref={previewRef}
-			
 			className='preview__container'
 			style={{
 				backgroundImage: `url(${preview})`,

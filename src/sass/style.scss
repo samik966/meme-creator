@@ -1,7 +1,7 @@
 @forward './functions';
 @use "./functions" as *;
 @use "./variables" as *;
-:root {
-  @include rootVars
-}
-@include colorVariants;
+// :root {
+//   @include rootVars
+// }
+// @include colorVariants;

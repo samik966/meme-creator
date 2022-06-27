@@ -1,8 +1,7 @@
-import * as Icons from 'react-icons/all'
 import { useEditorContext } from '@/context'
+import { ToolButton } from '@/components'
 import TextWidgetMapper from './TextWidgetMapper'
 import './TextToolWidget.scss'
-import ToolButton from '../Sidebar/ToolButton'
 
 const TextToolWidget = ({ childTools, childTool, handleChildTool }) => {
 	const { inputField, handleTextToolChange, focusInput } = useEditorContext()
@@ -14,7 +13,7 @@ const TextToolWidget = ({ childTools, childTool, handleChildTool }) => {
 			const Component = TextWidgetMapper[component]
 			const isActive = id === childTool
 			return (
-				<div key={id} className={`widget`}>
+				<div key={id} className='widget'>
 					<ToolButton
 						tool={tool}
 						activeTool={childTool}

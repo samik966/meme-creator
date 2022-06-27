@@ -10,8 +10,8 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    border: 1px solid var(--secondary-light);
-    color: var(--secondary-light);
+    border: 1px solid rgba(var(--secondary), 0.6);
+    color: rgba(var(--secondary), 1);
     text-transform: uppercase;
     font-size: 12px;
     font-weight: 600;
@@ -25,7 +25,8 @@
       width: 18px;
     }
     &:hover {
-      background-color: var(--info-light);
+      background-color: rgb(var(--secondary), 0.12);
+      color: rgb(var(--text));
     }
     z-index: 1;
   }

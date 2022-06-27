@@ -4,6 +4,7 @@ import {
 	downloadLink,
 	getFiles,
 	htmlToImage,
+	layouts,
 	updateFiles
 } from '@/utils'
 import { useNavigate } from 'react-router-dom'
@@ -16,6 +17,7 @@ export const AppContextProvider = ({ children }) => {
 	const [template, setTemplate] = useState(
 		window.localStorage.getItem('template') || 'four'
 	)
+	const allowedLength = layouts[template].size
 
 	const [files, setFiles] = useState([])
 	const templateRef = useRef(null)
@@ -69,6 +71,7 @@ export const AppContextProvider = ({ children }) => {
 				setTemplate,
 				files,
 				setFiles,
+				allowedLength,
 				handleEdit,
 				handleDelete,
 				handleDownload,

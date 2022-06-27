@@ -1,5 +1,5 @@
 import { useEditorContext } from '@/context'
-import Preview from '../Preview/Preview'
+import { Preview } from '@/components'
 
 const RotateTool = () => {
 	const { rotateValue, childTool } = useEditorContext()

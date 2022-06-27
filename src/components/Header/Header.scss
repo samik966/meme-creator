@@ -1,31 +1,41 @@
-@use "../../sass/style.scss";
-@use "sass:color";
-
 .header {
   display: flex;
   justify-content: space-between;
   align-items: center;
   padding: 0.5rem;
   z-index: 2;
-  background-color: var(--white);
-  box-shadow: 0 0 5px 0px var(--secondary-light);
+  box-shadow: var(--shadow);
+  background-color: rgb(var(--surface));
+  &__logo {
+    width: 40px;
+    height: 40px;
+  }
   &__title {
-    color: var(--primary);
+    display: flex;
+    align-items: center;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    font-family: "Bungee", Arial, sans-serif;
+    font-weight: 500;
+    color: rgb(var(--primary));
   }
 
   &__nav {
     display: flex;
     gap: 0.75rem;
+    align-items: center;
     &-item {
       display: flex;
       align-items: center;
       justify-content: center;
+      text-transform: uppercase;
+
       &:hover {
-        color: var(--secondary-light);
+        color: rgb(var(--active), 0.5);
       }
       a.active {
-        color: var(--secondary-dark);
-        font-weight: 600;
+        color: rgb(var(--active));
+        font-weight: 700;
       }
     }
   }

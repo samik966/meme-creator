@@ -33,7 +33,7 @@ const LayoutTemplates = () => {
 				<div className='template-items'>{renderTemplates()}</div>
 				<Footer>
 					<Button
-						className='btn-primary anim-float text-white'
+						className='btn-secondary anim-float btn-text-invert'
 						style={{ letterSpacing: '0.2rem' }}
 						onClick={() => navigate('/meme-creator')}
 						icon={<Icons.RiArrowRightSLine style={{ fontSize: '18px' }} />}

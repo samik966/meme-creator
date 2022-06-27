@@ -5,29 +5,32 @@
   gap: 1.5rem;
   .template-items {
     display: flex;
-    gap: 0.5rem;
+    gap: 1.5rem;
     flex-wrap: wrap;
     .img-container {
       cursor: pointer;
       display: flex;
       justify-content: center;
       align-items: center;
-
+      background-color: rgb(var(--surface));
+      box-shadow: var(--shadow);
+      border-radius: 0.25rem;
+      padding: 0.5rem;
       svg {
         font-size: 125px;
-        color: var(--secondary-dark);
+        color: rgba(var(--template), 1);
       }
       &.active {
         position: relative;
         .active-icon {
           position: absolute;
-          width: 25px;
-          height: 25px;
+          font-size: 22px;
+          padding: 0.15rem;
           border-radius: 50%;
-          left: 5px;
-          top: 10px;
-          background: var(--primary);
-          color: var(--white);
+          left: -5px;
+          top: -5px;
+          background: rgb(var(--secondary));
+          color: rgb(var(--invert-text));
         }
       }
     }

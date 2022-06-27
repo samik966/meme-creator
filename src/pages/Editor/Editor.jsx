@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
+import { useAppContext, useEditorContext, SidebarContextProvider } from '@/context'
 import { Preview, Sidebar, ToolsMapper } from '@/components'
-import { useAppContext, useEditorContext } from '@/context'
 import { tools } from '@/utils'
 import './Editor.scss'
 
@@ -28,7 +28,9 @@ const Editor = () => {
 					{tool ? <ToolComponent /> : <Preview />}
 				</div>
 			</div>
+			<SidebarContextProvider>
 			<Sidebar />
+			</SidebarContextProvider>
 		</div>
 	)
 }

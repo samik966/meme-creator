@@ -1,2 +1,3 @@
-export { useAppContext } from './AppContext'
-export { useEditorContext } from './EditorContext'
+export { useAppContext, AppContextProvider } from './AppContext'
+export { useEditorContext, EditorContextProvider } from './EditorContext'
+export { useSidebarContext, SidebarContextProvider } from './SidebarContext'

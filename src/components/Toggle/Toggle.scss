@@ -1,0 +1,38 @@
+.toggle {
+  min-width: 4rem;
+  padding: 0.15rem;
+  height: 1.8rem;
+  border-radius: 50vw;
+  box-shadow: inset 2px 2px 5px 2px rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+  display: flex;
+  position: relative;
+  cursor: pointer;
+
+  &__toggler {
+    background-color: white;
+    box-shadow: 0 0 5px 2px rgba(0, 0, 0, 0.2);
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50vw;
+    width: 1.5rem;
+    height: 1.5rem;
+    position: absolute;
+    transform: translate(0px);
+    transition: all 0.5s;
+    &.toggle-on {
+      background-color: #1f1e19;
+      color: rgb(var(--text));
+      transform: translate(2.15rem);
+    }
+    &.toggle-off {
+      background-color: rgb(var(--secondary));
+      color: rgb(var(--invert-text));
+      transform: translate(0px);
+    }
+  }
+}
+
+

@@ -1,7 +1,7 @@
 import { useAppContext } from '@/context'
-import { layouts } from '@/utils'
 import EmptyLayout from './EmptyLayout'
 import LayoutTool from './LayoutTool'
+import { layouts } from '@/utils'
 import './Layout.scss'
 
 const Layout = () => {

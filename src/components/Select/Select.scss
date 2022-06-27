@@ -5,14 +5,13 @@
   grid-template-areas: "select";
   align-items: center;
   max-width: 30ch;
-  border: 1px solid var(--gray);
+  border: 1px solid rgb(var(--border));
   border-radius: 0.25em;
   padding: 0.25em 0.5em;
   font-size: 1.25rem;
   cursor: pointer;
   line-height: 1.1;
-  background-color: #fff;
-  background-image: linear-gradient(to top, #f9f9f9, #fff 33%);
+  background-color: transparent;
 
   select.select {
     appearance: none;
@@ -27,6 +26,13 @@
     line-height: inherit;
     outline: none;
     grid-area: select;
+    color: rgb(var(--text));
+    option {
+       background-color: rgb(var(--paper));
+       &:checked, &:hover {
+       background-color: rgb(var(--primary)) !important;
+       }
+    }
     &::-ms-expand {
       display: none;
     }
@@ -37,16 +43,16 @@
       left: -1px;
       right: -1px;
       bottom: -1px;
-      border: 2px solid var(--info);
+      border: 2px solid rgb(var(--border));
       border-radius: inherit;
     }
   }
   &::after {
     content: "";
-    width: 0.8em;
-    height: 0.5em;
+    width: 0.6em;
+    height: 0.3em;
     grid-area: select;
-    background-color: var(--gray);
+    background-color: rgb(var(--text));
     clip-path: polygon(100% 0%, 0 0%, 50% 100%);
     justify-self: end;
   }
