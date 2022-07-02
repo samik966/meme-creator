@@ -11,6 +11,9 @@
     "dev": "concurrently \"yarn server\" \"yarn client\"",
     "build": "yarn --cwd client build"
   },
+  "engines": {
+    "node": "16.x"
+  },
   "dependencies": {
     "cors": "^2.8.5",
     "dotenv": "^16.0.1",
