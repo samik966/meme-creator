@@ -9,7 +9,7 @@
     "server": "nodemon index.js",
     "client": "yarn --cwd client dev",
     "dev": "concurrently \"yarn server\" \"yarn client\"",
-    "build": "yarn --cwd client build"
+    "build": "yarn --cwd client && yarn --cwd client build"
   },
   "engines": {
     "node": "16.x"
