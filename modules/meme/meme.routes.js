@@ -1,5 +1,5 @@
 const express = require('express')
-const fileUpload = require('../middlewares/upload')
+const fileUpload = require('../../middlewares/upload')
 const { getAllMemes, addMeme } = require('./meme.controller')
 const router = express.Router()
 

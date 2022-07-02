@@ -1,5 +1,5 @@
 const { ObjectId } = require('mongodb')
-const { connect } = require('../db/conn')
+const { connect } = require('../../db/conn')
 
 
 const findAll = async () => {

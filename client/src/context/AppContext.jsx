@@ -10,7 +10,7 @@ import {
 } from '@/utils'
 import { useNavigate } from 'react-router-dom'
 import { useMediaQuery } from 'react-responsive'
-import axios from 'axios'
+import { axios } from '@/utils/axios.helper'
 
 const AppContext = createContext()
 export const AppContextProvider = ({ children }) => {
@@ -47,15 +47,14 @@ export const AppContextProvider = ({ children }) => {
 	const handleDownload = async (el, imageFileName = 'meme') => {
 		const image = await htmlToImage(el)
 		const [imgFile] = await urlArrToFile([image], imageFileName + '.png')
-		axios.post('http://localhost:8000/meme/add', {
+		await axios.post('/add', {
 			image: imgFile
 		}, {
 			headers: {
 				'Content-Type': 'multipart/form-data'
 			}
-		}).then(() => {
-			downloadLink(image, imageFileName)
 		})
+		downloadLink(image, imageFileName)
 	}
 
 	const handleSaveChanges = (imageId, file) => {
