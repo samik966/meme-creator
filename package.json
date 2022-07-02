@@ -5,7 +5,7 @@
   "main": "index.js",
   "license": "UNLICENSED",
   "scripts": {
-    "heroku-prebuild": "yarn --cwd client",
+    "heroku-postbuild": "cd client && yarn && yarn build",
     "start": "node index.js",
     "server": "nodemon index.js",
     "client": "yarn --cwd client preview",
