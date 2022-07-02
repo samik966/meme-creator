@@ -1,7 +1,11 @@
 const memeService = require('./meme.service')
 const getAllMemes = async (_req, res) => {
-  const allMemes = await memeService.findAll()
-  res.status(200).send(allMemes)
+  try {
+    const allMemes = await memeService.findAll()
+    res.status(200).send(allMemes)
+  } catch(err) {
+    console.log(err)
+  }
 }
 
 
