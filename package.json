@@ -5,12 +5,10 @@
   "main": "index.js",
   "license": "UNLICENSED",
   "scripts": {
-    "heroku-postbuild": "cd client && yarn && yarn build",
     "start": "node index.js",
     "server": "nodemon index.js",
     "client": "yarn --cwd client preview",
-    "dev": "concurrently \"yarn server\" \"yarn client\"",
-    "build": "yarn --cwd client build"
+    "dev": "concurrently \"yarn server\" \"yarn client\""
   },
   "engines": {
     "node": "14.x"
