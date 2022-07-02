@@ -4,9 +4,12 @@
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
+  box-shadow: 0 0 2.5px 0px rgba(var(--border), 0.5);
+
   button.btn-shadow {
     padding: 0.3rem 0.1rem;
     border-radius: 0.25rem;
+    min-width: 3rem;
     border: none;
     box-shadow: 0 0 2.5px 0 rgba(var(--primary), 0.5);
     background-color: rgb(var(--paper));
@@ -36,6 +39,8 @@
     display: flex;
     align-items: center;
     flex-wrap: wrap;
+    padding: 0.2rem;
+    justify-content: flex-start;
     gap: 0.5rem;
     &.colors_container {
       display: grid;
@@ -71,21 +76,21 @@
 @media screen and (max-width: 768px) {
   .widget {
     gap: unset;
+    box-shadow: unset;
     .text-tool-widget__button {
-      padding: 0.5rem 0;
+      padding: 1rem 0;
     }
     .widget__container {
       position: absolute;
-      bottom: 60px;
+      bottom: 75.2px;
       left: 0;
       width: 100%;
       background-color: rgb(var(--surface));
       padding: 0.5rem 1rem;
       overflow-x: auto;
       flex-wrap: nowrap;
-      gap: 0;
-      justify-content: space-evenly;
-      
+      gap: 0.3rem;
+
       &.colors_container {
         display: flex;
         gap: 1rem;
@@ -115,6 +120,6 @@
 
 @media screen and (max-width: 425px) {
   .widget .widget__container {
-    bottom: 40px;
+    bottom: 56px;
   }
 }

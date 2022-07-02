@@ -40,7 +40,17 @@
     }
   }
 }
-@media screen and (min-width: 769px) {
+@media screen and (max-width: 350px) {
+  .header {
+    &__title {
+      font-size: 0.6rem;
+    }
+    &__nav {
+      gap: 0.4rem;
+    }
+  }
+}
+@media screen and (min-width: 768px) {
   .header {
     padding: 0.5rem 2.5rem;
     &__nav {

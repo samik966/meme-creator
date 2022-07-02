@@ -36,3 +36,13 @@
     }
   }
 }
+
+@media screen and (max-width: 768px) {
+  .template-container {
+    padding: 0;
+
+    .template-items {
+      justify-content: center;
+    }
+  }
+}
