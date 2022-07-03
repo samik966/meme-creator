@@ -10,5 +10,5 @@ export { layouts } from './layouts'
 export { tools } from './tools'
 export { themes } from './themes'
 export { default as Icons } from './react-icons'
-export const uploadUrl = process.env.REACT_APP_UPLOADS_URL
-export const serverUrl = process.env.REACT_APP_SERVER_URL
+export const uploadUrl = process.env.REACT_APP_UPLOADS_URL ?? 'http://meme-creator-app.herokuapp.com/meme/'
+export const serverUrl = process.env.REACT_APP_SERVER_URL ?? 'http://meme-creator-app.herokuapp.com/uploads/'
