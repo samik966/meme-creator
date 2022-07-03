@@ -17,7 +17,7 @@ const Editor = () => {
 		} else {
 			setPreview(previewFile)
 		}
-	}, [id])
+	}, [id])  // eslint-disable-line
 
 	const component = tools[tool]?.component
 	const ToolComponent = ToolsMapper[component]

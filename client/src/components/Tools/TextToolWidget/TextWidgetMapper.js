@@ -3,8 +3,11 @@ import TextStyle from './TextStyle'
 import TextVariant from './TextVariant'
 import FontStyle from './FontStyle'
 
-export default {
+const mapper = {
   Colors,
   TextStyle,
   TextVariant,
-FontStyle}
+  FontStyle
+}
+
+export default mapper

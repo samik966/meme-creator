@@ -1,10 +1,10 @@
-import * as Icon from 'react-icons/all'
+import { Icons } from '@/utils'
 
 const TextStyle = ({ id, childrens, activeField, handleTextToolChange }) => {
 	const renderItems = (items, defaultValue) => {
 		return (items || []).map((item) => {
 			const { key, value, title, icon } = item
-			const IconComponent = Icon[icon]
+			const IconComponent = Icons[icon]
 			const currentValue = activeField?.style ? activeField.style[key] : value
 			const isActive = value === currentValue
 			return (

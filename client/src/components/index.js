@@ -13,4 +13,4 @@ export { default as TextToolWidget } from './Tools/TextToolWidget/TextToolWidget
 export { default as FloatText } from './FloatText/FloatText'
 export { default as ToolsMapper } from './Tools/ToolsMapper'
 export { default as ToolButton } from './Tools/ToolButton'
-export { default as Loading } from './Loader/Loader'
+export { default as Loader } from './Loader/Loader'

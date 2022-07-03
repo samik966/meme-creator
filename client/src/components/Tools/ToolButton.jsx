@@ -1,4 +1,5 @@
-import * as Icons from 'react-icons/all'
+import { Icons } from '@/utils'
+
 
 const ToolButton = ({ tool, activeTool, handleClick, className }) => {
 	const { id, icon, title } = tool

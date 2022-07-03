@@ -47,13 +47,21 @@ export const AppContextProvider = ({ children }) => {
 	const handleDownload = async (el, imageFileName = 'meme') => {
 		const image = await htmlToImage(el)
 		const [imgFile] = await urlArrToFile([image], imageFileName + '.png')
-		await axios.post('/add', {
-			image: imgFile
-		}, {
-			headers: {
-				'Content-Type': 'multipart/form-data'
-			}
-		})
+		try {
+			await axios.post(
+				'/add',
+				{
+					image: imgFile
+				},
+				{
+					headers: {
+						'Content-Type': 'multipart/form-data'
+					}
+				}
+			)
+		} catch (err) {
+			console.log('Failed to upload image:', err.message)
+		}
 		downloadLink(image, imageFileName)
 	}
 

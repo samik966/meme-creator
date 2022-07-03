@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { v4 as uuidv4 } from 'uuid'
-import { Loading } from '@/components'
+import { Loader } from '@/components'
 import { useAppContext } from '@/context'
 import { imageToDataUrl, addFile } from '@/utils'
 import './Upload.scss'
@@ -37,7 +37,7 @@ const Upload = ({ className = '' }) => {
 	}
 	return (
 		<div className='upload'>
-			{loader && <Loading />}
+			{loader && <Loader />}
 			<input
 				onChange={handleChange}
 				className='upload__input'

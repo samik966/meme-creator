@@ -1,4 +1,4 @@
-import * as Icons from 'react-icons/all'
+import { Icons } from '@/utils'
 import './Toggle.scss'
 
 const DefaultOn = () => <div>On</div>

@@ -38,9 +38,9 @@ export const getFiles = () => {
   } else {
     const files = window.localStorage.getItem('files')
     if (files) {
-      resolve(JSON.parse(files))
+      return JSON.parse(files)
     } else {
-      resolve([])
+      return []
     }
   }
 }

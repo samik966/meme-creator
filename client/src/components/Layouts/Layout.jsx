@@ -31,7 +31,7 @@ const Layout = () => {
 					{file && (
 						<>
 							<LayoutTool {...{ imagePos: id, handleDelete, handleEdit }} />
-							<img src={file} alt={`image-${idx}`} />
+							<img src={file} alt={`meme-${idx}`} />
 						</>
 					)}
 				</div>

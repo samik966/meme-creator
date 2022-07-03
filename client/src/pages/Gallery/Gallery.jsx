@@ -1,18 +1,23 @@
-import { Button, Footer, Title } from '@/components'
-import { uploadUrl } from '@/utils'
-import { axios } from '@/utils/axios.helper'
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import Lightroom from 'react-lightbox-gallery'
-
+import { Button, Footer, Title } from '@/components'
+import { uploadUrl } from '@/utils'
+import { axios } from '@/utils/axios.helper'
 import './Gallery.scss'
 
 const Gallery = () => {
 	const navigate = useNavigate()
 	const [memes, setMemes] = useState([])
 	const getAllMemes = async () => {
-		const { data } = await axios.get('/')
-		setMemes(data)
+		try {
+			const { data } = await axios.get('/')
+			if (Array.isArray(data)) {
+				setMemes(data)
+			}
+		} catch (err) {
+			console.log('Failed to get memes:', err.message)
+		}
 	}
 	const settings = {
 		columnCount: {

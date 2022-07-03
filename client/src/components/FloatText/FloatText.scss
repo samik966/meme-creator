@@ -1,6 +1,7 @@
 .float-text {
   position: absolute;
   padding: 0.5rem;
+  touch-action: none;
   &:focus-within {
     border: 1px dashed #ccc;
   }

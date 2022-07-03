@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react'
-import { themes } from './themes'
-import { colorsNumeric } from './utils/colors'
+import { themes, colorsNumeric } from '@/utils'
 
 const set = (property, value) => {
 	document.documentElement.style.setProperty(`--${property}`, value)

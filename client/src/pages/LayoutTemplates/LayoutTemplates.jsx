@@ -1,8 +1,7 @@
 import { useNavigate } from 'react-router-dom'
-import * as Icons from 'react-icons/all'
+import { layouts, Icons } from '@/utils'
 import { Button, Footer, Title } from '@/components'
 import { useAppContext } from '@/context'
-import { layouts } from '@/utils'
 import './LayoutTemplates.scss'
 
 const LayoutTemplates = () => {

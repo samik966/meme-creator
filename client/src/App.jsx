@@ -1,10 +1,14 @@
-import { useEffect } from 'react'
+import { lazy, Suspense, useEffect } from 'react'
 import { Route, Routes } from 'react-router-dom'
-import { Editor, Gallery, MemeCreator, LayoutTemplates } from '@/pages'
-import { Header, Toggle } from '@/components'
+import { Header, Toggle, Loader } from '@/components'
 import { useTheme } from '@/useTheme'
 import { loadFonts } from '@/utils'
-import '@/sass/style.scss'
+
+const Gallery = lazy(() => import('@/pages/Gallery/Gallery.jsx'))
+const Editor = lazy(() => import('@/pages/Editor/Editor.jsx'))
+const MemeCreator = lazy(() => import('@/pages/MemeCreator/MemeCreator.jsx'))
+const LayoutTemplates = lazy(() => import('@/pages/LayoutTemplates/LayoutTemplates.jsx'))
+
 function App() {
 	const { theme, toggleTheme } = useTheme()
 	useEffect(() => {
@@ -16,7 +20,8 @@ function App() {
 			<Header>
 				<Header.Title>
 					<Header.Logo />
-					Meme <br/>Creator
+					Meme <br />
+					Creator
 				</Header.Title>
 				<Header.Nav>
 					<Header.Nav.Item to='/'>Gallery</Header.Nav.Item>
@@ -29,12 +34,14 @@ function App() {
 					/>
 				</Header.Nav>
 			</Header>
-			<Routes>
-				<Route path='/' element={<Gallery />} />
-				<Route path='/choose-template' element={<LayoutTemplates />} />
-				<Route path='/meme-creator' element={<MemeCreator />} />
-				<Route path='/editor/:id' element={<Editor />} />
-			</Routes>
+			<Suspense fallback={<Loader />}>
+				<Routes>
+					<Route path='/' element={<Gallery />} />
+					<Route path='/choose-template' element={<LayoutTemplates />} />
+					<Route path='/meme-creator' element={<MemeCreator />} />
+					<Route path='/editor/:id' element={<Editor />} />
+				</Routes>
+			</Suspense>
 		</>
 	)
 }

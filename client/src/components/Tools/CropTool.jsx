@@ -18,7 +18,7 @@ const CropTool = () => {
 		if (cropRef.current) {
 			cropRef.current.cropper.setAspectRatio(aspectRatio)
 		}
-	}, [aspectRatio])
+	}, [aspectRatio]) // eslint-disable-line
 
 	return (
 		<div style={style.container}>

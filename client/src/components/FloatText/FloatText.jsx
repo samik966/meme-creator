@@ -1,5 +1,5 @@
 import { useDrag } from '@use-gesture/react'
-import { FiMove, FiX } from 'react-icons/fi'
+import { Icons } from '@/utils'
 import { useEditorContext } from '@/context'
 
 import './FloatText.scss'
@@ -40,10 +40,10 @@ const FloatText = ({
 			/>
 
 			<button className='float-text__drag'>
-				<FiMove color='red' />
+				<Icons.FiMove color='red' />
 			</button>
 			<button className='float-text__close' onClick={() => onInputDelete(id)}>
-				<FiX />
+				<Icons.FiX />
 			</button>
 		</div>
 	)

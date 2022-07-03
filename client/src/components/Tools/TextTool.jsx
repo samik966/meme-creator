@@ -13,7 +13,7 @@ const TextTool = () => {
 			previewRef.current.style.position = 'relative'
 			previewRef.current.style.userDrag = 'none'
 		}
-	}, [])
+	}, [])  // eslint-disable-line
 
 	const handleClick = (e) => {
 		const rect = e.target.getBoundingClientRect()

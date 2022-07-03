@@ -1,9 +1,9 @@
-import { IoIosArrowBack, IoIosSave, IoIosArrowDropdown } from 'react-icons/io'
+import { Icons } from '@/utils'
 import { Button } from '@/components'
+import { useSidebarContext } from '@/context'
 import EditSidebarSm from './EditSidebarSm'
 import UploadSidebarSm from './UploadSidebarSm'
 import './SidebarSm.scss'
-import { useSidebarContext } from '@/context'
 
 const SidebarSm = () => {
 	const {
@@ -21,14 +21,14 @@ const SidebarSm = () => {
 			<div className='sidebar-sm__topbar'>
 				<Button
 					className='btn-text'
-					icon={<IoIosArrowBack />}
+					icon={<Icons.IoIosArrowBack />}
 					onClick={handleBack}
 				>
 					Back
 				</Button>
-				{!id && (
+				{!id && isMaxFileLength && (
 					<Button
-						icon={<IoIosArrowDropdown />}
+						icon={<Icons.IoIosArrowDropdown />}
 						className='btn-outline btn-outline-primary'
 						onClick={handleDownload}
 					>
@@ -38,7 +38,7 @@ const SidebarSm = () => {
 				{!tool && id && (
 					<Button
 						className='btn-outline btn-outline-primary'
-						icon={<IoIosSave style={{ fontSize: '20px' }} />}
+						icon={<Icons.IoIosSave style={{ fontSize: '20px' }} />}
 						onClick={handleSaveChanges}
 					>
 						Save Changes
@@ -47,7 +47,7 @@ const SidebarSm = () => {
 				{tool && id && (
 					<Button
 						className='btn-outline btn-outline-primary'
-						icon={<IoIosSave style={{ fontSize: '16px' }} />}
+						icon={<Icons.IoIosSave style={{ fontSize: '16px' }} />}
 						onClick={handleSave}
 					>
 						Save

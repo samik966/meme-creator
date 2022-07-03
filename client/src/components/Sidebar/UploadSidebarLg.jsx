@@ -6,9 +6,14 @@ const UploadSidebarLg = () => {
 	return (
 		<div className='upload-sidebar'>
 			{!isMaxFileLength && <Upload />}
-			<Button className='btn-primary btn-text-invert' onClick={handleDownload}>
-				Download
-			</Button>
+			{isMaxFileLength && (
+				<Button
+					className='btn-primary btn-text-invert'
+					onClick={handleDownload}
+				>
+					Download
+				</Button>
+			)}
 		</div>
 	)
 }
