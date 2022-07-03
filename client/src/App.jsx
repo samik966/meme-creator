@@ -8,6 +8,7 @@ const Gallery = lazy(() => import('@/pages/Gallery/Gallery.jsx'))
 const Editor = lazy(() => import('@/pages/Editor/Editor.jsx'))
 const MemeCreator = lazy(() => import('@/pages/MemeCreator/MemeCreator.jsx'))
 const LayoutTemplates = lazy(() => import('@/pages/LayoutTemplates/LayoutTemplates.jsx'))
+const PageNotFound = lazy(() => import('@/pages/PageNotFound/PageNotFound.jsx'))
 
 function App() {
 	const { theme, toggleTheme } = useTheme()
@@ -40,6 +41,7 @@ function App() {
 					<Route path='/choose-template' element={<LayoutTemplates />} />
 					<Route path='/meme-creator' element={<MemeCreator />} />
 					<Route path='/editor/:id' element={<Editor />} />
+					<Route path="*" element={<PageNotFound />} />
 				</Routes>
 			</Suspense>
 		</>

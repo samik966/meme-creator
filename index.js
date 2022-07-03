@@ -6,9 +6,11 @@ const memeRoutes = require('./modules/meme/meme.routes')
 const app = express()
 const port = process.env.PORT || 8000
 require('dotenv').config()
-
+const env = process.env.NODE_ENV
 app.use(compression())
-app.use(cors())
+app.use(cors({
+  origin: env === 'production' ? 'https://meme-creator-app.herokuapp.com' : 'http://localhost:3000'
+}))
 app.use(express.json())
 app.use(express.urlencoded({ extended: true }))
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')))

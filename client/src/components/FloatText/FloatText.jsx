@@ -39,10 +39,10 @@ const FloatText = ({
 				className='float-text__input'
 			/>
 
-			<button className='float-text__drag'>
+			<button className='float-text__drag' data-html2canvas-ignore="true">
 				<Icons.FiMove color='red' />
 			</button>
-			<button className='float-text__close' onClick={() => onInputDelete(id)}>
+			<button className='float-text__close' onClick={() => onInputDelete(id)} data-html2canvas-ignore="true">
 				<Icons.FiX />
 			</button>
 		</div>
