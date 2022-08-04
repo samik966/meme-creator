@@ -11,6 +11,7 @@ import {
 import { useNavigate } from 'react-router-dom'
 import { useMediaQuery } from 'react-responsive'
 import { axios } from '@/utils/axios.helper'
+import { deleteDB } from '@/utils/database.helper'
 
 const AppContext = createContext()
 export const AppContextProvider = ({ children }) => {
@@ -22,6 +23,7 @@ export const AppContextProvider = ({ children }) => {
 	const allowedLength = layouts[template].size
 
 	const [files, setFiles] = useState([])
+	const [downloadLoader, setDownloadLoader] = useState(false)
 	const templateRef = useRef(null)
 	const navigate = useNavigate()
 
@@ -45,6 +47,7 @@ export const AppContextProvider = ({ children }) => {
 	}
 
 	const handleDownload = async (el, imageFileName = 'meme') => {
+		setDownloadLoader(true)
 		const image = await htmlToImage(el)
 		const [imgFile] = await urlArrToFile([image], imageFileName + '.png')
 		try {
@@ -62,7 +65,11 @@ export const AppContextProvider = ({ children }) => {
 		} catch (err) {
 			console.log('Failed to upload image:', err.message)
 		}
-		downloadLink(image, imageFileName)
+			downloadLink(image, imageFileName)
+			deleteDB()
+			setFiles([])
+			setDownloadLoader(false)
+			navigate('/')
 	}
 
 	const handleSaveChanges = (imageId, file) => {
@@ -93,7 +100,8 @@ export const AppContextProvider = ({ children }) => {
 				handleEdit,
 				handleDelete,
 				handleDownload,
-				handleSaveChanges
+				handleSaveChanges,
+				downloadLoader
 			}}
 		>
 			{children}

@@ -94,3 +94,9 @@ export const updateFiles = (files) => {
     window.localStorage.setItem('files', JSON.stringify(files))
   }
 }
+
+export const deleteDB = () => {
+  if (isDBSupported) {
+    window.indexedDB.deleteDatabase('meme-creator')
+  }
+}

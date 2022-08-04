@@ -9,6 +9,11 @@ const Upload = ({ className = '' }) => {
 	const { files, setFiles, allowedLength } = useAppContext()
 	const [loader, setLoader] = useState(false)
 	const handleChange = (e) => {
+		const totalFilesLength = e.target.files.length + files.length
+		if (e.target.files.length > allowedLength || totalFilesLength > allowedLength) {
+			alert('You can upload only ' + allowedLength + ' files')
+			return
+		}
 		if (e.target.files && files.length < allowedLength) {
 			const filesArr = [...e.target.files]
 			Promise.all(

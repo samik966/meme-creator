@@ -23,7 +23,7 @@ export const SidebarContextProvider = ({ children }) => {
 		handleSave,
 		preview
 	} = useEditorContext()
-	const isMaxFileLength = files.length === allowedLength
+	const isMaxFileLength = files.length >= allowedLength
 	const navigate = useNavigate()
 	const { id } = useParams()
 
