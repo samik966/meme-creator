@@ -12,7 +12,7 @@ const style = {
 		width: '100%'
 	}
 }
-const CropTool = () => {
+const CropArea = () => {
 	const { cropRef, cropRatio: aspectRatio, preview } = useEditorContext()
 	useEffect(() => {
 		if (cropRef.current) {
@@ -41,4 +41,4 @@ const CropTool = () => {
 	)
 }
 
-export default CropTool
+export default CropArea

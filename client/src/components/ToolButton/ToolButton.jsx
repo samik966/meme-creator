@@ -11,7 +11,7 @@ const ToolButton = ({ tool, activeTool, handleClick, className }) => {
 			onClick={handleClick}
 			className={classNames}
 		>
-			<p title={title} className='tools__container__item__icon' type='button'>
+			<p title={title} className='tools__container__item__icon'>
 				{icon && <IconComponent />}
 			</p>
 			<small>{title}</small>

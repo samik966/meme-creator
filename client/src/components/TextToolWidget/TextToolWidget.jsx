@@ -1,6 +1,6 @@
 import { useEditorContext } from '@/context'
 import { ToolButton } from '@/components'
-import TextWidgetMapper from './TextWidgetMapper'
+import { TextWidgetMapper } from '@/components/TextToolWidget'
 import './TextToolWidget.scss'
 
 const TextToolWidget = ({ childTools, childTool, handleChildTool }) => {

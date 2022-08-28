@@ -1,9 +1,9 @@
 import { useEditorContext } from '@/context'
 import { Preview } from '@/components'
 
-const ZoomTool = () => {
+const ZoomArea = () => {
 	const { zoomValue } = useEditorContext()
 	return <Preview style={{ transform: `scale(${zoomValue})` }} />
 }
 
-export default ZoomTool
+export default ZoomArea

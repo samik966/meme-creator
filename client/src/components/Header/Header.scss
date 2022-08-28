@@ -19,42 +19,16 @@
     font-weight: 500;
     color: rgb(var(--primary));
   }
-
-  &__nav {
-    display: flex;
-    gap: 0.75rem;
-    align-items: center;
-    &-item {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-transform: uppercase;
-
-      &:hover {
-        color: rgb(var(--active), 0.5);
-      }
-      a.active {
-        color: rgb(var(--active));
-        font-weight: 700;
-      }
-    }
-  }
 }
 @media screen and (max-width: 350px) {
   .header {
     &__title {
       font-size: 0.6rem;
     }
-    &__nav {
-      gap: 0.4rem;
-    }
   }
 }
 @media screen and (min-width: 768px) {
   .header {
     padding: 0.5rem 2.5rem;
-    &__nav {
-      gap: 2rem;
-    }
   }
 }

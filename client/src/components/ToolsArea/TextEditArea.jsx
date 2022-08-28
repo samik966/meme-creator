@@ -3,7 +3,7 @@ import { useEditorContext } from '@/context'
 import { Preview, FloatText } from '@/components'
 import { v4 } from 'uuid'
 
-const TextTool = () => {
+const TextEditArea = () => {
 	const { previewRef, inputField, setInputField, setFocusInput } =
 		useEditorContext()
 
@@ -95,4 +95,4 @@ const TextTool = () => {
 	)
 }
 
-export default TextTool
+export default TextEditArea

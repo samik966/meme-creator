@@ -6,7 +6,7 @@ export const tools = {
     id: 'crop',
     icon: 'MdOutlineCrop',
     title: 'Crop Image',
-    component: 'CropTool',
+    component: 'CropArea',
     children: [
       {
         id: 'freeCrop',
@@ -38,7 +38,7 @@ export const tools = {
     id: 'rotation',
     icon: 'MdRotateLeft',
     title: 'Rotate Image',
-    component: 'RotateTool',
+    component: 'RotateArea',
     children: [
       {
         id: 'rotationLeft',
@@ -70,7 +70,7 @@ export const tools = {
     id: 'zoom',
     icon: 'MdZoomOutMap',
     title: 'Zoom In/Out',
-    component: 'ZoomTool',
+    component: 'ZoomArea',
     children: [
       {
         id: 'zoomIn',
@@ -96,7 +96,7 @@ export const tools = {
     id: 'text',
     icon: 'MdTextFields',
     title: 'Add Text',
-    component: 'TextTool',
+    component: 'TextEditArea',
     children: [
       {
         id: 'colors',

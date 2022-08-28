@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { useAppContext, useEditorContext, SidebarContextProvider } from '@/context'
-import { Preview, Sidebar, ToolsMapper } from '@/components'
+import { Preview, Sidebar, toolsAreaMapper } from '@/components'
 import { tools } from '@/utils'
 import './Editor.scss'
 
@@ -10,6 +10,7 @@ const Editor = () => {
 	const { files } = useAppContext()
 	const { tool, setPreview } = useEditorContext()
 	const navigate = useNavigate()
+
 	useEffect(() => {
 		const previewFile = files.find((file) => file.id === id)?.file
 		if (!previewFile) {
@@ -20,12 +21,12 @@ const Editor = () => {
 	}, [id])  // eslint-disable-line
 
 	const component = tools[tool]?.component
-	const ToolComponent = ToolsMapper[component]
+	const ToolPreiewArea = toolsAreaMapper[component]
 	return (
 		<div className='editor-container'>
 			<div className='editPageContainer'>
 				<div className='imgContainer'>
-					{tool ? <ToolComponent /> : <Preview />}
+					{tool ? <ToolPreiewArea /> : <Preview />}
 				</div>
 			</div>
 			<SidebarContextProvider>

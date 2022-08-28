@@ -1,0 +1,31 @@
+.navbar {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  &-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-transform: uppercase;
+
+    &:hover {
+      color: rgb(var(--active), 0.5);
+    }
+    a.active {
+      color: rgb(var(--active));
+      font-weight: 700;
+    }
+  }
+}
+
+@media screen and (max-width: 350px) {
+  .navbar {
+    gap: 0.4rem;
+  }
+}
+
+@media screen and (min-width: 768px) {
+  navbar {
+    gap: 2rem;
+  }
+}

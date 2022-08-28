@@ -1,6 +1,6 @@
 import { Icons } from '@/utils'
 import { Button, Loader } from '@/components'
-import { useAppContext, useSidebarContext } from '@/context'
+import { useSidebarContext } from '@/context'
 import EditSidebarSm from './EditSidebarSm'
 import UploadSidebarSm from './UploadSidebarSm'
 import './SidebarSm.scss'
@@ -13,9 +13,9 @@ const SidebarSm = () => {
 		isMaxFileLength,
 		handleSaveChanges,
 		tool,
-		id
+		id,
+		downloadLoader
 	} = useSidebarContext()
-	const { downloadLoader } = useAppContext()
 	return (
 		<div className='sidebar-sm'>
 			{downloadLoader && <Loader />}

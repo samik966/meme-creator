@@ -11,7 +11,8 @@ export const SidebarContextProvider = ({ children }) => {
 		files,
 		templateRef,
 		handleDownload,
-		allowedLength
+		allowedLength,
+		downloadLoader
 	} = useAppContext()
 
 	const {
@@ -93,7 +94,8 @@ export const SidebarContextProvider = ({ children }) => {
 		activeToolTitle,
 		childToolsExist,
 		handleSaveChanges: handleSaveChangesWithParams,
-		handleDownload: handleDownloadWithParam
+		handleDownload: handleDownloadWithParam,
+		downloadLoader
 	}
 	return (
 		<SidebarContext.Provider value={value}>{children}</SidebarContext.Provider>
