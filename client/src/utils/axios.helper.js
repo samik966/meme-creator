@@ -10,4 +10,4 @@ const instance = axios.create({
 
 export {
   instance as axios
-} 
+}
