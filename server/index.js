@@ -19,7 +19,7 @@ app.use('/uploads', express.static(path.join(__dirname, 'uploads')))
  * ROUTES
  */
 app.get('/', (req, res) => {
-  res.send('Welcome to Meme Creator App <a target="_blank" href="https://memeapp.vercel.app">Meme App</a>')
+  res.redirect("https://memeapp.vercel.app")
 })
 app.use('/meme', memeRoutes)
 
